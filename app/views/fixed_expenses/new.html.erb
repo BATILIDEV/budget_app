@@ -1,0 +1,11 @@
+<% content_for :title, "New fixed expense" %>
+
+<h1>New fixed expense</h1>
+
+<%= render "form", fixed_expense: @fixed_expense %>
+
+<br>
+
+<div>
+  <%= link_to "Back to fixed expenses", fixed_expenses_path %>
+</div>

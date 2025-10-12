@@ -1,0 +1,126 @@
+fr:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      long: "%e %B %Y"
+      short: "%e %b"
+    day_names:
+      - dimanche
+      - lundi
+      - mardi
+      - mercredi
+      - jeudi
+      - vendredi
+      - samedi
+    abbr_day_names:
+      - dim
+      - lun
+      - mar
+      - mer
+      - jeu
+      - ven
+      - sam
+    month_names:
+      - ~
+      - janvier
+      - février
+      - mars
+      - avril
+      - mai
+      - juin
+      - juillet
+      - août
+      - septembre
+      - octobre
+      - novembre
+      - décembre
+    abbr_month_names:
+      - ~
+      - jan.
+      - fév.
+      - mar.
+      - avr.
+      - mai
+      - juin
+      - juil.
+      - août
+      - sept.
+      - oct.
+      - nov.
+      - déc.
+  
+  activerecord:
+    models:
+      fixed_expense: "Dépense Fixe"
+      monthly_budget: "Budget Mensuel"
+    
+    attributes:
+      fixed_expense:
+        name: "Nom"
+        amount: "Montant"
+        category: "Catégorie"
+        description: "Description"
+        created_at: "Créé le"
+        updated_at: "Modifié le"
+      
+      monthly_budget:
+        month: "Mois"
+        year: "Année"
+        name: "Nom"
+    
+    errors:
+      models:
+        fixed_expense:
+          attributes:
+            name:
+              blank: "Le nom est obligatoire"
+              too_short: "Le nom doit contenir au moins %{count} caractères"
+              too_long: "Le nom ne peut pas dépasser %{count} caractères"
+            amount:
+              blank: "Le montant est obligatoire"
+              greater_than: "Le montant doit être supérieur à %{count}"
+              not_a_number: "Le montant doit être un nombre"
+            category:
+              blank: "La catégorie est obligatoire"
+              inclusion: "%{value} n'est pas une catégorie valide"
+        
+        monthly_budget:
+          attributes:
+            month:
+              blank: "Le mois est obligatoire"
+            year:
+              blank: "L'année est obligatoire"
+              taken: "Un budget existe déjà pour ce mois"
+  
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "ne peut pas être vide"
+      too_short: "est trop court (minimum %{count} caractères)"
+      too_long: "est trop long (maximum %{count} caractères)"
+      greater_than: "doit être supérieur à %{count}"
+      not_a_number: "n'est pas un nombre"
+      inclusion: "n'est pas dans la liste"
+      taken: "est déjà utilisé"
+  
+  helpers:
+    submit:
+      create: "Créer %{model}"
+      update: "Modifier %{model}"
+      fixed_expense:
+        create: "Créer la dépense fixe"
+        update: "Modifier la dépense fixe"
+      monthly_budget:
+        create: "Créer le budget"
+        update: "Modifier le budget"
+    
+    label:
+      fixed_expense:
+        name: "Nom"
+        amount: "Montant (€)"
+        category: "Catégorie"
+        description: "Description"
+      monthly_budget:
+        month: "Mois"
+        year: "Année"
+        name: "Nom"

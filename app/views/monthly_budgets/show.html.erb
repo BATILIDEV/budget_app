@@ -1,0 +1,322 @@
+<div class="w-full">
+    <% if notice.present? %>
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6 rounded-r-lg">
+      <p class="text-green-700 font-medium">✓ <%= notice %></p>
+    </div>
+  <% end %>
+
+  <%# Header avec navigation mois (comme onglets Excel) %>
+  <div class="bg-white shadow-sm rounded-t-xl border-b-2 border-gray-200">
+    <div class="flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-4">
+        <%= link_to monthly_budgets_path, class: "text-gray-600 hover:text-gray-800" do %>
+          <span class="text-2xl">←</span>
+        <% end %>
+        <h1 class="text-3xl font-bold text-gray-800">
+          📊 <%= @monthly_budget.formatted_month_year %>
+        </h1>
+      </div>
+      
+      <div class="flex items-center space-x-2">
+        <%= link_to "✏️", edit_monthly_budget_path(@monthly_budget), 
+            class: "px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all" %>
+        <%= button_to "🗑️", @monthly_budget, method: :delete,
+            class: "px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all",
+            form: { data: { turbo_confirm: "Supprimer ce budget ?" } } %>
+      </div>
+    </div>
+  </div>
+
+  <%# Layout Excel-style : Tableau à gauche, Graphique à droite %>
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6 mt-6">
+    
+  <div class="lg:col-span-7 space-y-6">
+      
+      <%# 1. DÉPENSES RÉCURRENTES (Fixes) - Style Excel %>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 flex justify-between items-center">
+          <h2 class="text-xl font-bold text-white">🏠 Dépenses Récurrentes</h2>
+          <span class="text-white text-sm">
+            <%= @monthly_budget.monthly_fixed_expenses.count %> dépense(s)
+          </span>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nom</th>
+                <th class="px-6 py-3 text-right text-xs font-bold text-gray-700 uppercase tracking-wider">Montant</th>
+                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Catégorie</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <% @monthly_budget.monthly_fixed_expenses.each do |expense| %>
+                <tr class="hover:bg-blue-50 transition-colors">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <%= expense.name %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-gray-900">
+                    <%= number_to_currency(expense.amount, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-xs">
+                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-medium">
+                      <%= expense.category %>
+                    </span>
+                  </td>
+                </tr>
+              <% end %>
+              
+              <%# Total dépenses récurrentes (style Excel - fond jaune) %>
+              <tr class="bg-yellow-100 font-bold">
+                <td class="px-6 py-4 text-sm text-gray-900">
+                  Total des dépenses récurrentes
+                </td>
+                <td class="px-6 py-4 text-sm text-right text-gray-900">
+                  <%= number_to_currency(@monthly_budget.total_fixed_expenses, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                </td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <%# 2. DÉPENSES SPÉCIFIQUES - Style Excel %>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-purple-500 to-purple-600 px-6 py-4 flex justify-between items-center">
+          <h2 class="text-xl font-bold text-white">🛒 Dépenses Spécifiques</h2>
+          <%= link_to new_monthly_budget_specific_expense_path(@monthly_budget), 
+              class: "px-4 py-2 bg-white text-purple-600 rounded-lg hover:bg-purple-50 transition-all font-semibold text-sm" do %>
+            ➕ Ajouter
+          <% end %>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nom</th>
+                <th class="px-6 py-3 text-right text-xs font-bold text-gray-700 uppercase tracking-wider">Montant</th>
+                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Catégorie</th>
+                <th class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <% if @monthly_budget.specific_expenses.any? %>
+                <% @monthly_budget.specific_expenses.ordered_by_date.each do |expense| %>
+                  <tr class="hover:bg-purple-50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <%= expense.name %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-gray-900">
+                      <%= number_to_currency(expense.amount, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-xs">
+                      <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-medium">
+                        <%= expense.category %>
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+                      <%= link_to "✏️", edit_monthly_budget_specific_expense_path(@monthly_budget, expense), 
+                          class: "text-blue-600 hover:text-blue-800 mr-2" %>
+                      <%= button_to "🗑️", monthly_budget_specific_expense_path(@monthly_budget, expense), 
+                          method: :delete, 
+                          class: "text-red-600 hover:text-red-800 inline",
+                          form: { data: { turbo_confirm: "Supprimer ?" } } %>
+                    </td>
+                  </tr>
+                <% end %>
+              <% else %>
+                <tr>
+                  <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                    Aucune dépense spécifique ce mois-ci
+                  </td>
+                </tr>
+              <% end %>
+              
+              <%# Total dépenses spécifiques (style Excel - fond orange) %>
+              <tr class="bg-orange-100 font-bold">
+                <td class="px-6 py-4 text-sm text-gray-900">
+                  Total des dépenses spécifiques
+                </td>
+                <td class="px-6 py-4 text-sm text-right text-gray-900">
+                  <%= number_to_currency(@monthly_budget.total_specific_expenses, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                </td>
+                <td colspan="2"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <%# 3. REVENUS - Style Excel %>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-green-500 to-green-600 px-6 py-4 flex justify-between items-center">
+          <h2 class="text-xl font-bold text-white">💰 Revenus</h2>
+          <%= link_to new_monthly_budget_income_path(@monthly_budget), 
+              class: "px-4 py-2 bg-white text-green-600 rounded-lg hover:bg-green-50 transition-all font-semibold text-sm" do %>
+            ➕ Ajouter
+          <% end %>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nom</th>
+                <th class="px-6 py-3 text-right text-xs font-bold text-gray-700 uppercase tracking-wider">Montant</th>
+                <th class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <% if @monthly_budget.incomes.any? %>
+                <% @monthly_budget.incomes.ordered_by_date.each do |income| %>
+                  <tr class="hover:bg-green-50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <%= income.name %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-green-700">
+                      <%= number_to_currency(income.amount, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+                      <%= link_to "✏️", edit_monthly_budget_income_path(@monthly_budget, income), 
+                          class: "text-blue-600 hover:text-blue-800 mr-2" %>
+                      <%= button_to "🗑️", monthly_budget_income_path(@monthly_budget, income), 
+                          method: :delete, 
+                          class: "text-red-600 hover:text-red-800 inline",
+                          form: { data: { turbo_confirm: "Supprimer ?" } } %>
+                    </td>
+                  </tr>
+                <% end %>
+              <% else %>
+                <tr>
+                  <td colspan="3" class="px-6 py-8 text-center text-gray-500">
+                    Aucun revenu enregistré
+                  </td>
+                </tr>
+              <% end %>
+              
+              <%# Total revenus (style Excel - fond vert) %>
+              <tr class="bg-green-100 font-bold">
+                <td class="px-6 py-4 text-sm text-gray-900">
+                  Revenus total
+                </td>
+                <td class="px-6 py-4 text-sm text-right text-green-700">
+                  <%= number_to_currency(@monthly_budget.total_incomes, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+                </td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <%# TOTAUX FINAUX - Style Excel %>
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-gray-300">
+        <table class="min-w-full">
+          <tbody>
+            <tr class="bg-orange-200">
+              <td class="px-6 py-4 text-base font-bold text-gray-900">
+                Total des dépenses mensuelles
+              </td>
+              <td class="px-6 py-4 text-base font-bold text-right text-gray-900">
+                <%= number_to_currency(@monthly_budget.total_expenses, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+              </td>
+            </tr>
+            <tr class="<%= @monthly_budget.balance >= 0 ? 'bg-green-200' : 'bg-red-200' %>">
+              <td class="px-6 py-4 text-lg font-bold text-gray-900">
+                <%= @monthly_budget.balance >= 0 ? '✅ SOLDE (Épargne)' : '⚠️ SOLDE (Déficit)' %>
+              </td>
+              <td class="px-6 py-4 text-lg font-bold text-right <%= @monthly_budget.balance >= 0 ? 'text-green-700' : 'text-red-700' %>">
+                <%= number_to_currency(@monthly_budget.balance, unit: "", precision: 2, separator: ",", delimiter: " ") %>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <%# PARTIE DROITE : Graphique circulaire (1/3 de l'écran) - Comme Excel %>
+    <div class="lg:col-span-3">
+      <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+        <h3 class="text-xl font-bold mb-6 text-center text-gray-800">
+          📊 Répartition des dépenses
+        </h3>
+        
+        <% category_data = @monthly_budget.expenses_by_category %>
+        <% if category_data.any? %>
+          <div style="position: relative; height: 350px;" class="mb-6">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          
+          <%# Légende avec totaux %>
+          <div class="space-y-2 text-sm">
+            <% category_data.sort_by { |k, v| -v }.each do |category, amount| %>
+              <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                <span class="text-gray-700 font-medium"><%= category %></span>
+                <span class="font-bold text-gray-900">
+                  <%= number_to_currency(amount, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center text-gray-500 py-12">
+            <div class="text-6xl mb-4">📊</div>
+            <p>Ajoutez des dépenses pour voir le graphique</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%# JavaScript pour le graphique circulaire (identique à Excel) %>
+<% if @monthly_budget.expenses_by_category.any? %>
+  <script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryData = <%= raw @monthly_budget.expenses_by_category.to_json %>;
+      const ctx = document.getElementById('categoryChart');
+      
+      if (ctx) {
+        new Chart(ctx.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(categoryData),
+            datasets: [{
+              data: Object.values(categoryData),
+              backgroundColor: [
+                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', 
+                '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF',
+                '#4BC0C0', '#FF9F40', '#9966FF', '#FF6384'
+              ],
+              borderWidth: 2,
+              borderColor: '#fff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                    const percentage = ((context.parsed / total) * 100).toFixed(1);
+                    return context.label + ': ' + 
+                           new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(context.parsed) +
+                           ' (' + percentage + '%)';
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+<% end %>

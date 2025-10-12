@@ -1,0 +1,78 @@
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block">
+      <%= notice %>
+    </p>
+  <% end %>
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="font-bold text-4xl">💰 Dépenses Fixes</h1>
+    <%= link_to "➕ Nouvelle dépense", new_fixed_expense_path, 
+        class: "rounded-lg py-3 px-5 bg-blue-600 hover:bg-blue-700 text-white font-medium" %>
+  </div>
+
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Nom
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Montant
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Catégorie
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% if @fixed_expenses.any? %>
+          <% @fixed_expenses.each do |fixed_expense| %>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-gray-900">
+                  <%= fixed_expense.name %>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-900 font-semibold">
+                  <%= number_to_currency(fixed_expense.amount, unit: "€", separator: ",", delimiter: " ", format: "%n %u") %>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                  <%= fixed_expense.category %>
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <%= link_to "👁️", fixed_expense, class: "text-blue-600 hover:text-blue-900 mr-3", title: "Voir" %>
+                <%= link_to "✏️", edit_fixed_expense_path(fixed_expense), class: "text-green-600 hover:text-green-900 mr-3", title: "Modifier" %>
+                <%= button_to "🗑️", fixed_expense, method: :delete, 
+                    class: "text-red-600 hover:text-red-900 inline", 
+                    title: "Supprimer",
+                    form: { data: { turbo_confirm: "Êtes-vous sûr de vouloir supprimer cette dépense ?" } } %>
+              </td>
+            </tr>
+          <% end %>
+          <tr class="bg-gray-100 font-bold">
+            <td colspan="1" class="px-6 py-4 text-right">TOTAL :</td>
+            <td class="px-6 py-4">
+              <%= number_to_currency(@fixed_expenses.sum(:amount), unit: "€", separator: ",", delimiter: " ", format: "%n %u") %>
+            </td>
+            <td colspan="2"></td>
+          </tr>
+        <% else %>
+          <tr>
+            <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+              Aucune dépense fixe enregistrée. Commencez par en créer une !
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

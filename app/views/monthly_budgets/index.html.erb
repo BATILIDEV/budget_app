@@ -1,0 +1,200 @@
+<%# Header minimaliste avec liens rapides %>
+<div class="flex justify-between items-center mb-8">
+  <h1 class="text-4xl font-bold text-gray-800">💰 Budget Manager</h1>
+  
+  <div class="flex items-center space-x-4">
+    <%= link_to statistics_monthly_budgets_path, 
+        class: "px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-all font-medium" do %>
+      📈 Statistiques
+    <% end %>
+    
+    <%= link_to fixed_expenses_path, 
+        class: "px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-all font-medium" do %>
+      🏠 Dépenses Fixes
+    <% end %>
+    
+    <%= link_to new_monthly_budget_path, 
+        class: "px-6 py-3 gradient-primary text-white rounded-lg hover:opacity-90 transition-all font-bold shadow-md" do %>
+      ➕ Nouveau Budget
+    <% end %>
+  </div>
+</div>
+
+<hr class="mb-8 border-gray-200">
+<div class="w-full animate-slide-in">
+    <% if notice.present? %>
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6 rounded-r-lg shadow-sm">
+      <div class="flex items-center">
+        <span class="text-green-500 text-2xl mr-3">✓</span>
+        <p class="text-green-700 font-medium"><%= notice %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Hero Section %>
+  <div class="gradient-primary rounded-2xl p-8 mb-8 text-white shadow-xl">
+    <h1 class="text-4xl font-bold mb-2">Bienvenue sur votre Budget Manager 👋</h1>
+    <p class="text-purple-100 text-lg">Gérez vos finances personnelles facilement et visualisez vos dépenses</p>
+  </div>
+
+  <%# Stats Cards %>
+  <% if @monthly_budgets.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <%# Total Budgets %>
+      <div class="bg-white rounded-xl p-6 shadow-md hover-lift transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-gray-600 font-medium">Budgets</span>
+          <span class="text-3xl">📊</span>
+        </div>
+        <p class="text-3xl font-bold text-gray-800"><%= @monthly_budgets.count %></p>
+        <p class="text-sm text-gray-500 mt-1">Mois enregistrés</p>
+      </div>
+
+      <%# Total Revenus %>
+      <div class="bg-gradient-to-br from-green-400 to-green-600 rounded-xl p-6 shadow-md hover-lift transition-all text-white">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-medium">Revenus Totaux</span>
+          <span class="text-3xl">💰</span>
+        </div>
+        <p class="text-3xl font-bold">
+          <%= number_to_currency(@monthly_budgets.sum(&:total_incomes), unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+        </p>
+        <p class="text-sm text-green-100 mt-1">Tous les mois confondus</p>
+      </div>
+
+      <%# Total Dépenses %>
+      <div class="bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl p-6 shadow-md hover-lift transition-all text-white">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-medium">Dépenses Totales</span>
+          <span class="text-3xl">💸</span>
+        </div>
+        <p class="text-3xl font-bold">
+          <%= number_to_currency(@monthly_budgets.sum(&:total_expenses), unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+        </p>
+        <p class="text-sm text-orange-100 mt-1">Tous les mois confondus</p>
+      </div>
+
+      <%# Solde Global %>
+      <% total_balance = @monthly_budgets.sum(&:balance) %>
+      <div class="bg-gradient-to-br from-<%= total_balance >= 0 ? 'blue' : 'red' %>-400 to-<%= total_balance >= 0 ? 'blue' : 'red' %>-600 rounded-xl p-6 shadow-md hover-lift transition-all text-white">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-medium">Solde Global</span>
+          <span class="text-3xl"><%= total_balance >= 0 ? '✨' : '⚠️' %></span>
+        </div>
+        <p class="text-3xl font-bold">
+          <%= number_to_currency(total_balance, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+        </p>
+        <p class="text-sm text-<%= total_balance >= 0 ? 'blue' : 'red' %>-100 mt-1">
+          <%= total_balance >= 0 ? 'Épargné' : 'Déficit' %>
+        </p>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Budgets Grid %>
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">📅 Vos Budgets Mensuels</h2>
+  </div>
+
+  <% if @monthly_budgets.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @monthly_budgets.each do |budget| %>
+        <%= link_to budget, class: "block group" do %>
+          <div class="bg-white rounded-xl shadow-md hover-lift transition-all overflow-hidden border-l-4 <%= budget.balance >= 0 ? 'border-green-500' : 'border-red-500' %>">
+            <%# Header avec gradient %>
+            <div class="<%= budget.balance >= 0 ? 'gradient-success' : 'gradient-danger' %> p-6 text-white">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <p class="text-sm opacity-90 mb-1">Budget</p>
+                  <h3 class="text-2xl font-bold"><%= budget.formatted_month_year %></h3>
+                </div>
+                <span class="text-4xl"><%= budget.balance >= 0 ? '💚' : '❤️' %></span>
+              </div>
+              
+              <div class="flex items-baseline">
+                <span class="text-sm opacity-90 mr-2">Solde:</span>
+                <span class="text-3xl font-bold">
+                  <%= number_to_currency(budget.balance, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+                </span>
+              </div>
+            </div>
+
+            <%# Body %>
+            <div class="p-6 space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-gray-600 flex items-center">
+                  <span class="mr-2">💰</span>
+                  Revenus
+                </span>
+                <span class="font-semibold text-green-600">
+                  <%= number_to_currency(budget.total_incomes, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+                </span>
+              </div>
+              
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-gray-600 flex items-center">
+                  <span class="mr-2">🏠</span>
+                  Dép. Fixes
+                </span>
+                <span class="font-semibold text-orange-600">
+                  <%= number_to_currency(budget.total_fixed_expenses, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+                </span>
+              </div>
+              
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-gray-600 flex items-center">
+                  <span class="mr-2">🛒</span>
+                  Dép. Spécifiques
+                </span>
+                <span class="font-semibold text-purple-600">
+                  <%= number_to_currency(budget.total_specific_expenses, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
+                </span>
+              </div>
+
+              <%# Progress Bar %>
+              <div class="pt-4">
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <% percentage = budget.total_incomes > 0 ? ((budget.total_expenses / budget.total_incomes) * 100).round : 0 %>
+                  <div class="h-2 rounded-full transition-all <%= percentage > 100 ? 'bg-red-500' : percentage > 80 ? 'bg-yellow-500' : 'bg-green-500' %>" 
+                       style="width: <%= [percentage, 100].min %>%">
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1 text-center">
+                  <%= percentage %>% du budget utilisé
+                </p>
+              </div>
+            </div>
+
+            <%# Footer %>
+            <div class="bg-gray-50 px-6 py-3 border-t">
+              <span class="text-sm text-purple-600 font-medium group-hover:text-purple-700 transition-colors">
+                Voir les détails →
+              </span>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <%# Empty State %>
+    <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+      <div class="text-8xl mb-6">📊</div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-3">Aucun budget créé</h3>
+      <p class="text-gray-600 mb-8 max-w-md mx-auto">
+        Commencez à gérer vos finances en créant votre premier budget mensuel. 
+        C'est simple et rapide !
+      </p>
+      <%= link_to new_monthly_budget_path, 
+          class: "inline-flex items-center space-x-2 px-8 py-4 gradient-primary text-white rounded-xl hover:opacity-90 transition-all font-semibold shadow-lg text-lg" do %>
+        <span class="text-2xl">➕</span>
+        <span>Créer mon premier budget</span>
+      <% end %>
+      
+      <div class="mt-8 pt-8 border-t">
+        <p class="text-sm text-gray-500 mb-4">Avant de commencer, configurez vos dépenses fixes :</p>
+        <%= link_to "🏠 Gérer les dépenses fixes", fixed_expenses_path, 
+            class: "text-purple-600 hover:text-purple-700 font-medium" %>
+      </div>
+    </div>
+  <% end %>
+</div>

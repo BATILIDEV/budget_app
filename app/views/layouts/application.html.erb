@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>💰 Budget Manager</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+      /* Animations personnalisées */
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-slide-in {
+        animation: slideIn 0.3s ease-out;
+      }
+      
+      /* Transitions fluides */
+      .transition-all {
+        transition: all 0.3s ease;
+      }
+      
+      /* Hover effect sur les cards */
+      .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+      
+      /* Gradient backgrounds */
+      .gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      
+      .gradient-success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      }
+      
+      .gradient-danger {
+        background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+      }
+      
+      .gradient-warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <%# Main Content - Pleine largeur avec padding %>
+    <main class="w-full px-8 py-6">
+      <%= yield %>
+    </main>
+  </body>
+</html>
