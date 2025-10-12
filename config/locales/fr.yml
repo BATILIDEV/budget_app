@@ -1,126 +1,168 @@
 fr:
+  language_name: "Français"
+  
+  navigation:
+    dashboard: "Tableau de bord"
+    budgets: "Budgets"
+    statistics: "Statistiques"
+    fixed_expenses: "Dépenses fixes"
+    new_budget: "Nouveau budget"
+    logout: "Se déconnecter"
+  
+  dashboard:
+    title: "Tableau de bord"
+    subtitle: "Vue d'ensemble de vos finances"
+    year: "Année"
+    view_all_budgets: "Voir tous les budgets"
+    income_year: "Revenus %{year}"
+    expenses_year: "Dépenses %{year}"
+    savings_year: "Épargne %{year}"
+    savings_rate: "Taux d'épargne"
+    average_per_month: "Moy. %{amount}/mois"
+    excellent: "Excellent"
+    correct: "Correct"
+    to_improve: "À améliorer"
+    evolution_12_months: "Évolution sur 12 mois"
+    top_categories: "Top 5 catégories %{year}"
+    monthly_comparison: "Comparaison mois par mois - %{year}"
+    welcome: "Bienvenue sur votre Tableau de bord !"
+    create_first_budget: "Créez votre premier budget pour commencer à suivre vos finances."
+    
+  budgets:
+    title: "Budget Manager"
+    subtitle: "Gestion de budget personnel"
+    monthly_budgets: "Budgets mensuels"
+    period: "Période"
+    incomes: "Revenus"
+    fixed_expenses: "Dépenses fixes"
+    specific_expenses: "Dépenses spécifiques"
+    total_expenses: "Total dépenses"
+    balance: "Solde"
+    usage: "Utilisation"
+    view_details: "Voir détails"
+    no_budgets: "Aucun budget créé"
+    create_budget: "Créer un budget"
+    new_budget: "Nouveau budget"
+    edit_budget: "Modifier le budget"
+    
+  budget_show:
+    title: "Budget mensuel détaillé"
+    summary: "Résumé"
+    fixed_expenses_title: "Dépenses fixes"
+    specific_expenses_title: "Dépenses spécifiques"
+    incomes_title: "Revenus"
+    distribution: "Répartition"
+    add: "Ajouter"
+    edit: "Modifier"
+    delete: "Supprimer"
+    confirm_delete: "Supprimer ce budget ?"
+    name: "Nom"
+    category: "Catégorie"
+    amount: "Montant"
+    date: "Date"
+    actions: "Actions"
+    total: "Total"
+    expenses_count: "dépense(s)"
+    no_fixed_expenses: "Aucune dépense fixe"
+    no_specific_expenses: "Aucune dépense spécifique ce mois-ci"
+    no_incomes: "Aucun revenu enregistré"
+    add_expenses_for_chart: "Ajoutez des dépenses pour voir le graphique"
+    
+  budget_form:
+    select_month: "Sélectionnez un mois"
+    select_category: "Sélectionnez une catégorie"
+    optional_name: "Nom (optionnel)"
+    auto_generate_help: "Le nom sera généré automatiquement si vous le laissez vide (ex: \"Janvier 2025\")"
+    copy_fixed_info: "Les dépenses fixes actuelles seront automatiquement copiées dans ce nouveau budget mensuel."
+    optional_description: "Description (optionnel)"
+    
+  fixed_expenses:
+    title: "Dépenses Fixes"
+    subtitle: "Gestion des dépenses récurrentes"
+    new_fixed_expense: "Nouvelle dépense fixe"
+    edit_fixed_expense: "Modifier la dépense fixe"
+    no_expenses: "Aucune dépense fixe enregistrée. Commencez par en créer une !"
+    
+  specific_expenses:
+    new_expense: "Nouvelle Dépense Spécifique"
+    edit_expense: "Modifier la Dépense"
+    for_budget: "Pour le budget"
+    
+  incomes:
+    new_income: "Nouveau Revenu"
+    edit_income: "Modifier le Revenu"
+    for_budget: "Pour le budget"
+    
+  statistics:
+    title: "Statistiques"
+    subtitle: "Évolution de vos budgets"
+    evolution_title: "Évolution sur les derniers mois"
+    summary_title: "Récapitulatif"
+    month: "Mois"
+    no_data: "Aucun budget disponible pour afficher les statistiques. Créez au moins un budget pour voir l'évolution."
+    
+  categories:
+    housing: "Logement"
+    bills: "Factures"
+    insurance: "Assurance"
+    transport: "Transport"
+    subscriptions: "Abonnements"
+    food: "Alimentation"
+    leisure: "Loisirs"
+    health: "Santé"
+    education: "Éducation"
+    other: "Autre"
+    
+  common:
+    back: "Retour"
+    save: "Enregistrer"
+    cancel: "Annuler"
+    confirm: "Êtes-vous sûr ?"
+    created: "créé avec succès"
+    updated: "mis à jour avec succès"
+    deleted: "supprimé avec succès"
+    submit: "Valider"
+    
+  messages:
+    budget_created: "Budget créé avec succès ! Les dépenses fixes ont été copiées."
+    budget_updated: "Budget mis à jour avec succès."
+    budget_deleted: "Budget supprimé avec succès."
+    expense_added: "Dépense ajoutée avec succès !"
+    expense_updated: "Dépense modifiée avec succès !"
+    expense_deleted: "Dépense supprimée avec succès !"
+    income_added: "Revenu ajouté avec succès !"
+    income_updated: "Revenu modifié avec succès !"
+    income_deleted: "Revenu supprimé avec succès !"
+    
   date:
     formats:
       default: "%d/%m/%Y"
       long: "%e %B %Y"
-      short: "%e %b"
-    day_names:
-      - dimanche
-      - lundi
-      - mardi
-      - mercredi
-      - jeudi
-      - vendredi
-      - samedi
-    abbr_day_names:
-      - dim
-      - lun
-      - mar
-      - mer
-      - jeu
-      - ven
-      - sam
     month_names:
       - ~
-      - janvier
-      - février
-      - mars
-      - avril
-      - mai
-      - juin
-      - juillet
-      - août
-      - septembre
-      - octobre
-      - novembre
-      - décembre
+      - Janvier
+      - Février
+      - Mars
+      - Avril
+      - Mai
+      - Juin
+      - Juillet
+      - Août
+      - Septembre
+      - Octobre
+      - Novembre
+      - Décembre
     abbr_month_names:
       - ~
-      - jan.
-      - fév.
-      - mar.
-      - avr.
-      - mai
-      - juin
-      - juil.
-      - août
-      - sept.
-      - oct.
-      - nov.
-      - déc.
-  
-  activerecord:
-    models:
-      fixed_expense: "Dépense Fixe"
-      monthly_budget: "Budget Mensuel"
-    
-    attributes:
-      fixed_expense:
-        name: "Nom"
-        amount: "Montant"
-        category: "Catégorie"
-        description: "Description"
-        created_at: "Créé le"
-        updated_at: "Modifié le"
-      
-      monthly_budget:
-        month: "Mois"
-        year: "Année"
-        name: "Nom"
-    
-    errors:
-      models:
-        fixed_expense:
-          attributes:
-            name:
-              blank: "Le nom est obligatoire"
-              too_short: "Le nom doit contenir au moins %{count} caractères"
-              too_long: "Le nom ne peut pas dépasser %{count} caractères"
-            amount:
-              blank: "Le montant est obligatoire"
-              greater_than: "Le montant doit être supérieur à %{count}"
-              not_a_number: "Le montant doit être un nombre"
-            category:
-              blank: "La catégorie est obligatoire"
-              inclusion: "%{value} n'est pas une catégorie valide"
-        
-        monthly_budget:
-          attributes:
-            month:
-              blank: "Le mois est obligatoire"
-            year:
-              blank: "L'année est obligatoire"
-              taken: "Un budget existe déjà pour ce mois"
-  
-  errors:
-    format: "%{attribute} %{message}"
-    messages:
-      blank: "ne peut pas être vide"
-      too_short: "est trop court (minimum %{count} caractères)"
-      too_long: "est trop long (maximum %{count} caractères)"
-      greater_than: "doit être supérieur à %{count}"
-      not_a_number: "n'est pas un nombre"
-      inclusion: "n'est pas dans la liste"
-      taken: "est déjà utilisé"
-  
-  helpers:
-    submit:
-      create: "Créer %{model}"
-      update: "Modifier %{model}"
-      fixed_expense:
-        create: "Créer la dépense fixe"
-        update: "Modifier la dépense fixe"
-      monthly_budget:
-        create: "Créer le budget"
-        update: "Modifier le budget"
-    
-    label:
-      fixed_expense:
-        name: "Nom"
-        amount: "Montant (€)"
-        category: "Catégorie"
-        description: "Description"
-      monthly_budget:
-        month: "Mois"
-        year: "Année"
-        name: "Nom"
+      - Jan
+      - Fév
+      - Mar
+      - Avr
+      - Mai
+      - Juin
+      - Juil
+      - Août
+      - Sep
+      - Oct
+      - Nov
+      - Déc

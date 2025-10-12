@@ -4,7 +4,6 @@ class SpecificExpensesController < ApplicationController
 
   def new
     @specific_expense = @monthly_budget.specific_expenses.build
-    # Pré-rempli la date avec aujourd'hui (si dans le bon mois)
     today = Date.today
     if today.year == @monthly_budget.year && today.month == @monthly_budget.month
       @specific_expense.date = today
@@ -17,7 +16,7 @@ class SpecificExpensesController < ApplicationController
     @specific_expense = @monthly_budget.specific_expenses.build(specific_expense_params)
 
     if @specific_expense.save
-      redirect_to @monthly_budget, notice: "🛒 Dépense ajoutée avec succès !"
+      redirect_to @monthly_budget, notice: t("messages.expense_added")
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +27,7 @@ class SpecificExpensesController < ApplicationController
 
   def update
     if @specific_expense.update(specific_expense_params)
-      redirect_to @monthly_budget, notice: "✅ Dépense modifiée avec succès !"
+      redirect_to @monthly_budget, notice: t("messages.expense_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,13 +35,13 @@ class SpecificExpensesController < ApplicationController
 
   def destroy
     @specific_expense.destroy!
-    redirect_to @monthly_budget, notice: "🗑️ Dépense supprimée avec succès !"
+    redirect_to @monthly_budget, notice: t("messages.expense_deleted")
   end
 
   private
 
   def set_monthly_budget
-    @monthly_budget = MonthlyBudget.find(params[:monthly_budget_id])
+    @monthly_budget = current_user.monthly_budgets.find(params[:monthly_budget_id])
   end
 
   def set_specific_expense

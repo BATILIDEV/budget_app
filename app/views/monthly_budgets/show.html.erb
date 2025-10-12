@@ -5,31 +5,31 @@
     </div>
   <% end %>
 
-<%# Header %>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
-  <div style="display: flex; align-items: center; gap: 16px;">
-    <%= link_to monthly_budgets_path, style: "color: #5f6368; text-decoration: none; font-size: 20px;" do %>
-      ←
-    <% end %>
-    <div>
-      <h1><%= @monthly_budget.formatted_month_year %></h1>
-      <p style="color: #5f6368; font-size: 13px;">Budget mensuel détaillé</p>
+  <%# Header %>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <%= link_to monthly_budgets_path, style: "color: #5f6368; text-decoration: none; font-size: 20px;" do %>
+        ←
+      <% end %>
+      <div>
+        <h1><%= @monthly_budget.formatted_month_year %></h1>
+        <p style="color: #5f6368; font-size: 13px;"><%= t('budget_show.title') %></p>
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 12px;">
+      <%= link_to "📄 PDF", monthly_budget_path(@monthly_budget, format: :pdf), 
+          class: "btn", 
+          style: "display: inline-flex; align-items: center; gap: 8px;" %>
+      <%= link_to "📊 Excel", monthly_budget_path(@monthly_budget, format: :xlsx), 
+          class: "btn", 
+          style: "display: inline-flex; align-items: center; gap: 8px;" %>
+      <%= link_to t('budget_show.edit'), edit_monthly_budget_path(@monthly_budget), class: "btn" %>
+      <%= button_to t('budget_show.delete'), @monthly_budget, method: :delete, class: "btn",
+          style: "color: #ea4335;",
+          form: { data: { turbo_confirm: t('budget_show.confirm_delete') } } %>
     </div>
   </div>
-  
-  <div style="display: flex; gap: 12px;">
-    <%= link_to "📄 PDF", monthly_budget_path(@monthly_budget, format: :pdf), 
-        class: "btn", 
-        style: "display: inline-flex; align-items: center; gap: 8px;" %>
-    <%= link_to "📊 Excel", monthly_budget_path(@monthly_budget, format: :xlsx), 
-        class: "btn", 
-        style: "display: inline-flex; align-items: center; gap: 8px;" %>
-    <%= link_to "Modifier", edit_monthly_budget_path(@monthly_budget), class: "btn" %>
-    <%= button_to "Supprimer", @monthly_budget, method: :delete, class: "btn",
-        style: "color: #ea4335;",
-        form: { data: { turbo_confirm: "Supprimer ce budget ?" } } %>
-  </div>
-</div>
 
   <%# Layout principal %>
   <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
@@ -40,18 +40,18 @@
       <%# 1. DÉPENSES FIXES %>
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <h2 style="margin: 0;">Dépenses fixes</h2>
+          <h2 style="margin: 0;"><%= t('budget_show.fixed_expenses_title') %></h2>
           <span style="color: #5f6368; font-size: 13px;">
-            <%= @monthly_budget.monthly_fixed_expenses.count %> dépense(s)
+            <%= @monthly_budget.monthly_fixed_expenses.count %> <%= t('budget_show.expenses_count') %>
           </span>
         </div>
         
         <table>
           <thead>
             <tr>
-              <th>Nom</th>
-              <th>Catégorie</th>
-              <th style="text-align: right;">Montant</th>
+              <th><%= t('budget_show.name') %></th>
+              <th><%= t('budget_show.category') %></th>
+              <th style="text-align: right;"><%= t('budget_show.amount') %></th>
             </tr>
           </thead>
           <tbody>
@@ -66,7 +66,7 @@
             <% end %>
             
             <tr class="total-row">
-              <td colspan="2" style="font-weight: 500;">Total</td>
+              <td colspan="2" style="font-weight: 500;"><%= t('budget_show.total') %></td>
               <td style="text-align: right; font-weight: 500;" class="number">
                 <%= number_to_currency(@monthly_budget.total_fixed_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
               </td>
@@ -78,18 +78,18 @@
       <%# 2. DÉPENSES SPÉCIFIQUES %>
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <h2 style="margin: 0;">Dépenses spécifiques</h2>
-          <%= link_to "+ Ajouter", new_monthly_budget_specific_expense_path(@monthly_budget), class: "btn" %>
+          <h2 style="margin: 0;"><%= t('budget_show.specific_expenses_title') %></h2>
+          <%= link_to "+ #{t('budget_show.add')}", new_monthly_budget_specific_expense_path(@monthly_budget), class: "btn" %>
         </div>
         
         <% if @monthly_budget.specific_expenses.any? %>
           <table>
             <thead>
               <tr>
-                <th>Nom</th>
-                <th>Catégorie</th>
-                <th style="text-align: right;">Montant</th>
-                <th style="text-align: center;">Actions</th>
+                <th><%= t('budget_show.name') %></th>
+                <th><%= t('budget_show.category') %></th>
+                <th style="text-align: right;"><%= t('budget_show.amount') %></th>
+                <th style="text-align: center;"><%= t('budget_show.actions') %></th>
               </tr>
             </thead>
             <tbody>
@@ -106,13 +106,13 @@
                     <%= button_to "🗑️", monthly_budget_specific_expense_path(@monthly_budget, expense), 
                         method: :delete, 
                         style: "background: none; border: none; cursor: pointer; padding: 0;",
-                        form: { data: { turbo_confirm: "Supprimer ?" } } %>
+                        form: { data: { turbo_confirm: t('common.confirm') } } %>
                   </td>
                 </tr>
               <% end %>
               
               <tr class="total-row">
-                <td colspan="2" style="font-weight: 500;">Total</td>
+                <td colspan="2" style="font-weight: 500;"><%= t('budget_show.total') %></td>
                 <td style="text-align: right; font-weight: 500;" class="number">
                   <%= number_to_currency(@monthly_budget.total_specific_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
                 </td>
@@ -122,7 +122,7 @@
           </table>
         <% else %>
           <p style="color: #5f6368; text-align: center; padding: 40px 0;">
-            Aucune dépense spécifique ce mois-ci
+            <%= t('budget_show.no_specific_expenses') %>
           </p>
         <% end %>
       </div>
@@ -130,17 +130,17 @@
       <%# 3. REVENUS %>
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <h2 style="margin: 0;">Revenus</h2>
-          <%= link_to "+ Ajouter", new_monthly_budget_income_path(@monthly_budget), class: "btn" %>
+          <h2 style="margin: 0;"><%= t('budget_show.incomes_title') %></h2>
+          <%= link_to "+ #{t('budget_show.add')}", new_monthly_budget_income_path(@monthly_budget), class: "btn" %>
         </div>
         
         <% if @monthly_budget.incomes.any? %>
           <table>
             <thead>
               <tr>
-                <th>Nom</th>
-                <th style="text-align: right;">Montant</th>
-                <th style="text-align: center;">Actions</th>
+                <th><%= t('budget_show.name') %></th>
+                <th style="text-align: right;"><%= t('budget_show.amount') %></th>
+                <th style="text-align: center;"><%= t('budget_show.actions') %></th>
               </tr>
             </thead>
             <tbody>
@@ -156,13 +156,13 @@
                     <%= button_to "🗑️", monthly_budget_income_path(@monthly_budget, income), 
                         method: :delete, 
                         style: "background: none; border: none; cursor: pointer; padding: 0;",
-                        form: { data: { turbo_confirm: "Supprimer ?" } } %>
+                        form: { data: { turbo_confirm: t('common.confirm') } } %>
                   </td>
                 </tr>
               <% end %>
               
               <tr class="total-row positive">
-                <td style="font-weight: 500;">Total</td>
+                <td style="font-weight: 500;"><%= t('budget_show.total') %></td>
                 <td style="text-align: right; font-weight: 500; color: #34a853;" class="number">
                   <%= number_to_currency(@monthly_budget.total_incomes, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
                 </td>
@@ -172,7 +172,7 @@
           </table>
         <% else %>
           <p style="color: #5f6368; text-align: center; padding: 40px 0;">
-            Aucun revenu enregistré
+            <%= t('budget_show.no_incomes') %>
           </p>
         <% end %>
       </div>
@@ -182,13 +182,13 @@
         <table>
           <tbody>
             <tr style="background-color: #f8f9fa;">
-              <td style="font-weight: 500;">Total dépenses</td>
+              <td style="font-weight: 500;"><%= t('budgets.total_expenses') %></td>
               <td style="text-align: right; font-weight: 500;" class="number">
                 <%= number_to_currency(@monthly_budget.total_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
               </td>
             </tr>
             <tr class="<%= @monthly_budget.balance >= 0 ? 'total-row positive' : 'total-row negative' %>">
-              <td style="font-weight: 600; font-size: 16px;">Solde</td>
+              <td style="font-weight: 600; font-size: 16px;"><%= t('budgets.balance') %></td>
               <td style="text-align: right; font-weight: 600; font-size: 16px; <%= @monthly_budget.balance >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
                 <%= number_to_currency(@monthly_budget.balance, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
               </td>
@@ -201,7 +201,7 @@
     <%# Colonne droite : Graphique %>
     <div>
       <div class="card" style="position: sticky; top: 24px;">
-        <h3>Répartition</h3>
+        <h3><%= t('budget_show.distribution') %></h3>
         
         <% category_data = @monthly_budget.expenses_by_category %>
         <% if category_data.any? %>
@@ -221,7 +221,7 @@
           </div>
         <% else %>
           <p style="color: #5f6368; text-align: center; padding: 60px 0;">
-            Ajoutez des dépenses pour voir le graphique
+            <%= t('budget_show.add_expenses_for_chart') %>
           </p>
         <% end %>
       </div>
@@ -237,11 +237,7 @@
       const ctx = document.getElementById('categoryChart');
       
       if (ctx) {
-        // Palette de gris
-        const grays = [
-          '#202124', '#5f6368', '#80868b', '#9aa0a6', '#bdc1c6',
-          '#dadce0', '#e8eaed', '#f1f3f4', '#f8f9fa'
-        ];
+        const grays = ['#202124', '#5f6368', '#80868b', '#9aa0a6', '#bdc1c6'];
         
         new Chart(ctx.getContext('2d'), {
           type: 'doughnut',
@@ -258,9 +254,7 @@
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: {
-                display: false
-              },
+              legend: { display: false },
               tooltip: {
                 backgroundColor: '#202124',
                 titleColor: '#ffffff',
@@ -272,7 +266,7 @@
                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
                     const percentage = ((context.parsed / total) * 100).toFixed(0);
                     return context.label + ': ' + 
-                           new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(context.parsed) +
+                           new Intl.NumberFormat('<%= I18n.locale %>', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(context.parsed) +
                            ' (' + percentage + '%)';
                   }
                 }

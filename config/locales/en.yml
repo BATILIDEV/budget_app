@@ -1,31 +1,168 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  language_name: "English"
+  
+  navigation:
+    dashboard: "Dashboard"
+    budgets: "Budgets"
+    statistics: "Statistics"
+    fixed_expenses: "Fixed Expenses"
+    new_budget: "New Budget"
+    logout: "Logout"
+  
+  dashboard:
+    title: "Dashboard"
+    subtitle: "Overview of your finances"
+    year: "Year"
+    view_all_budgets: "View all budgets"
+    income_year: "Income %{year}"
+    expenses_year: "Expenses %{year}"
+    savings_year: "Savings %{year}"
+    savings_rate: "Savings Rate"
+    average_per_month: "Avg. %{amount}/month"
+    excellent: "Excellent"
+    correct: "Good"
+    to_improve: "To improve"
+    evolution_12_months: "Evolution over 12 months"
+    top_categories: "Top 5 categories %{year}"
+    monthly_comparison: "Month by month comparison - %{year}"
+    welcome: "Welcome to your Dashboard!"
+    create_first_budget: "Create your first budget to start tracking your finances."
+    
+  budgets:
+    title: "Budget Manager"
+    subtitle: "Personal budget management"
+    monthly_budgets: "Monthly Budgets"
+    period: "Period"
+    incomes: "Income"
+    fixed_expenses: "Fixed Expenses"
+    specific_expenses: "Specific Expenses"
+    total_expenses: "Total Expenses"
+    balance: "Balance"
+    usage: "Usage"
+    view_details: "View details"
+    no_budgets: "No budgets created"
+    create_budget: "Create a budget"
+    new_budget: "New budget"
+    edit_budget: "Edit budget"
+    
+  budget_show:
+    title: "Detailed monthly budget"
+    summary: "Summary"
+    fixed_expenses_title: "Fixed Expenses"
+    specific_expenses_title: "Specific Expenses"
+    incomes_title: "Income"
+    distribution: "Distribution"
+    add: "Add"
+    edit: "Edit"
+    delete: "Delete"
+    confirm_delete: "Delete this budget?"
+    name: "Name"
+    category: "Category"
+    amount: "Amount"
+    date: "Date"
+    actions: "Actions"
+    total: "Total"
+    expenses_count: "expense(s)"
+    no_fixed_expenses: "No fixed expenses"
+    no_specific_expenses: "No specific expenses this month"
+    no_incomes: "No income recorded"
+    add_expenses_for_chart: "Add expenses to see the chart"
+    
+  budget_form:
+    select_month: "Select a month"
+    select_category: "Select a category"
+    optional_name: "Name (optional)"
+    auto_generate_help: "The name will be generated automatically if left blank (e.g. \"January 2025\")"
+    copy_fixed_info: "Current fixed expenses will be automatically copied to this new monthly budget."
+    optional_description: "Description (optional)"
+    
+  fixed_expenses:
+    title: "Fixed Expenses"
+    subtitle: "Manage recurring expenses"
+    new_fixed_expense: "New fixed expense"
+    edit_fixed_expense: "Edit fixed expense"
+    no_expenses: "No fixed expenses recorded. Start by creating one!"
+    
+  specific_expenses:
+    new_expense: "New Specific Expense"
+    edit_expense: "Edit Expense"
+    for_budget: "For budget"
+    
+  incomes:
+    new_income: "New Income"
+    edit_income: "Edit Income"
+    for_budget: "For budget"
+    
+  statistics:
+    title: "Statistics"
+    subtitle: "Budget evolution"
+    evolution_title: "Evolution over recent months"
+    summary_title: "Summary"
+    month: "Month"
+    no_data: "No budget available to display statistics. Create at least one budget to see the evolution."
+    
+  categories:
+    housing: "Housing"
+    bills: "Bills"
+    insurance: "Insurance"
+    transport: "Transport"
+    subscriptions: "Subscriptions"
+    food: "Food"
+    leisure: "Leisure"
+    health: "Health"
+    education: "Education"
+    other: "Other"
+    
+  common:
+    back: "Back"
+    save: "Save"
+    cancel: "Cancel"
+    confirm: "Are you sure?"
+    created: "successfully created"
+    updated: "successfully updated"
+    deleted: "successfully deleted"
+    submit: "Submit"
+    
+  messages:
+    budget_created: "Budget created successfully! Fixed expenses have been copied."
+    budget_updated: "Budget updated successfully."
+    budget_deleted: "Budget deleted successfully."
+    expense_added: "Expense added successfully!"
+    expense_updated: "Expense updated successfully!"
+    expense_deleted: "Expense deleted successfully!"
+    income_added: "Income added successfully!"
+    income_updated: "Income updated successfully!"
+    income_deleted: "Income deleted successfully!"
+    
+  date:
+    formats:
+      default: "%m/%d/%Y"
+      long: "%B %e, %Y"
+    month_names:
+      - ~
+      - January
+      - February
+      - March
+      - April
+      - May
+      - June
+      - July
+      - August
+      - September
+      - October
+      - November
+      - December
+    abbr_month_names:
+      - ~
+      - Jan
+      - Feb
+      - Mar
+      - Apr
+      - May
+      - Jun
+      - Jul
+      - Aug
+      - Sep
+      - Oct
+      - Nov
+      - Dec

@@ -1,0 +1,168 @@
+id:
+  language_name: "Bahasa Indonesia"
+  
+  navigation:
+    dashboard: "Dasbor"
+    budgets: "Anggaran"
+    statistics: "Statistik"
+    fixed_expenses: "Pengeluaran Tetap"
+    new_budget: "Anggaran Baru"
+    logout: "Keluar"
+  
+  dashboard:
+    title: "Dasbor"
+    subtitle: "Ringkasan keuangan Anda"
+    year: "Tahun"
+    view_all_budgets: "Lihat semua anggaran"
+    income_year: "Pendapatan %{year}"
+    expenses_year: "Pengeluaran %{year}"
+    savings_year: "Tabungan %{year}"
+    savings_rate: "Tingkat Tabungan"
+    average_per_month: "Rata-rata %{amount}/bulan"
+    excellent: "Sangat baik"
+    correct: "Baik"
+    to_improve: "Perlu perbaikan"
+    evolution_12_months: "Evolusi 12 bulan"
+    top_categories: "Top 5 kategori %{year}"
+    monthly_comparison: "Perbandingan bulanan - %{year}"
+    welcome: "Selamat datang di Dasbor Anda!"
+    create_first_budget: "Buat anggaran pertama Anda untuk mulai melacak keuangan."
+    
+  budgets:
+    title: "Pengelola Anggaran"
+    subtitle: "Manajemen anggaran pribadi"
+    monthly_budgets: "Anggaran Bulanan"
+    period: "Periode"
+    incomes: "Pendapatan"
+    fixed_expenses: "Pengeluaran Tetap"
+    specific_expenses: "Pengeluaran Khusus"
+    total_expenses: "Total Pengeluaran"
+    balance: "Saldo"
+    usage: "Penggunaan"
+    view_details: "Lihat detail"
+    no_budgets: "Belum ada anggaran"
+    create_budget: "Buat anggaran"
+    new_budget: "Anggaran baru"
+    edit_budget: "Edit anggaran"
+    
+  budget_show:
+    title: "Detail anggaran bulanan"
+    summary: "Ringkasan"
+    fixed_expenses_title: "Pengeluaran Tetap"
+    specific_expenses_title: "Pengeluaran Khusus"
+    incomes_title: "Pendapatan"
+    distribution: "Distribusi"
+    add: "Tambah"
+    edit: "Edit"
+    delete: "Hapus"
+    confirm_delete: "Hapus anggaran ini?"
+    name: "Nama"
+    category: "Kategori"
+    amount: "Jumlah"
+    date: "Tanggal"
+    actions: "Aksi"
+    total: "Total"
+    expenses_count: "pengeluaran"
+    no_fixed_expenses: "Tidak ada pengeluaran tetap"
+    no_specific_expenses: "Tidak ada pengeluaran khusus bulan ini"
+    no_incomes: "Tidak ada pendapatan tercatat"
+    add_expenses_for_chart: "Tambahkan pengeluaran untuk melihat grafik"
+    
+  budget_form:
+    select_month: "Pilih bulan"
+    select_category: "Pilih kategori"
+    optional_name: "Nama (opsional)"
+    auto_generate_help: "Nama akan dibuat otomatis jika dibiarkan kosong (contoh: \"Januari 2025\")"
+    copy_fixed_info: "Pengeluaran tetap saat ini akan secara otomatis disalin ke anggaran bulanan baru ini."
+    optional_description: "Deskripsi (opsional)"
+    
+  fixed_expenses:
+    title: "Pengeluaran Tetap"
+    subtitle: "Kelola pengeluaran berulang"
+    new_fixed_expense: "Pengeluaran tetap baru"
+    edit_fixed_expense: "Edit pengeluaran tetap"
+    no_expenses: "Belum ada pengeluaran tetap tercatat. Mulai dengan membuat satu!"
+    
+  specific_expenses:
+    new_expense: "Pengeluaran Khusus Baru"
+    edit_expense: "Edit Pengeluaran"
+    for_budget: "Untuk anggaran"
+    
+  incomes:
+    new_income: "Pendapatan Baru"
+    edit_income: "Edit Pendapatan"
+    for_budget: "Untuk anggaran"
+    
+  statistics:
+    title: "Statistik"
+    subtitle: "Evolusi anggaran"
+    evolution_title: "Evolusi bulan terakhir"
+    summary_title: "Ringkasan"
+    month: "Bulan"
+    no_data: "Tidak ada anggaran tersedia untuk menampilkan statistik. Buat setidaknya satu anggaran untuk melihat evolusi."
+    
+  categories:
+    housing: "Perumahan"
+    bills: "Tagihan"
+    insurance: "Asuransi"
+    transport: "Transportasi"
+    subscriptions: "Langganan"
+    food: "Makanan"
+    leisure: "Hiburan"
+    health: "Kesehatan"
+    education: "Pendidikan"
+    other: "Lainnya"
+    
+  common:
+    back: "Kembali"
+    save: "Simpan"
+    cancel: "Batal"
+    confirm: "Apakah Anda yakin?"
+    created: "berhasil dibuat"
+    updated: "berhasil diperbarui"
+    deleted: "berhasil dihapus"
+    submit: "Kirim"
+    
+  messages:
+    budget_created: "Anggaran berhasil dibuat! Pengeluaran tetap telah disalin."
+    budget_updated: "Anggaran berhasil diperbarui."
+    budget_deleted: "Anggaran berhasil dihapus."
+    expense_added: "Pengeluaran berhasil ditambahkan!"
+    expense_updated: "Pengeluaran berhasil diperbarui!"
+    expense_deleted: "Pengeluaran berhasil dihapus!"
+    income_added: "Pendapatan berhasil ditambahkan!"
+    income_updated: "Pendapatan berhasil diperbarui!"
+    income_deleted: "Pendapatan berhasil dihapus!"
+    
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      long: "%e %B %Y"
+    month_names:
+      - ~
+      - Januari
+      - Februari
+      - Maret
+      - April
+      - Mei
+      - Juni
+      - Juli
+      - Agustus
+      - September
+      - Oktober
+      - November
+      - Desember
+    abbr_month_names:
+      - ~
+      - Jan
+      - Feb
+      - Mar
+      - Apr
+      - Mei
+      - Jun
+      - Jul
+      - Agu
+      - Sep
+      - Okt
+      - Nov
+      - Des

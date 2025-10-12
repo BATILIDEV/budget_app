@@ -1,5 +1,9 @@
 <div class="mx-auto md:w-2/3 w-full">
-  <h1 class="font-bold text-4xl mb-6">📅 Nouveau Budget Mensuel</h1>
+  <div style="margin-bottom: 24px;">
+    <%= link_to "← #{t('common.back')}", monthly_budgets_path, style: "color: #5f6368; text-decoration: none;" %>
+  </div>
+
+  <h1 class="font-bold text-4xl mb-6"><%= t('budgets.new_budget') %></h1>
 
   <%= form_with(model: @monthly_budget, class: "contents") do |form| %>
     
@@ -14,7 +18,7 @@
             <h3 class="text-sm font-medium text-red-800">
               <%= pluralize(@monthly_budget.errors.count, "erreur") %> 
               <%= @monthly_budget.errors.count > 1 ? "ont empêché" : "a empêché" %> 
-              la création du budget :
+              <%= t('common.created') %> :
             </h3>
             <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
               <% @monthly_budget.errors.full_messages.each do |message| %>
@@ -27,38 +31,38 @@
     <% end %>
 
     <div class="my-5">
-      <%= form.label :month, "Mois", class: "block font-medium mb-2" %>
+      <%= form.label :month, t('budget_show.date'), class: "block font-medium mb-2" %>
       <%= form.select :month, 
-          (1..12).map { |m| [Date::MONTHNAMES[m], m] },
-          { prompt: 'Sélectionnez un mois' },
+          (1..12).map { |m| [t('date.month_names')[m], m] },
+          { prompt: t('budget_form.select_month') },
           class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
     </div>
 
     <div class="my-5">
-      <%= form.label :year, "Année", class: "block font-medium mb-2" %>
+      <%= form.label :year, t('dashboard.year'), class: "block font-medium mb-2" %>
       <%= form.number_field :year, 
           value: @monthly_budget.year || Date.today.year,
           class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
     </div>
 
     <div class="my-5">
-      <%= form.label :name, "Nom (optionnel)", class: "block font-medium mb-2" %>
+      <%= form.label :name, t('budget_form.optional_name'), class: "block font-medium mb-2" %>
       <%= form.text_field :name, 
           class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full",
-          placeholder: "Laissez vide pour générer automatiquement" %>
-      <p class="text-sm text-gray-500 mt-1">Le nom sera généré automatiquement si vous le laissez vide (ex: "Janvier 2025")</p>
+          placeholder: "" %>
+      <p class="text-sm text-gray-500 mt-1"><%= t('budget_form.auto_generate_help') %></p>
     </div>
 
     <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
       <p class="text-sm text-blue-700">
-        ℹ️ Les dépenses fixes actuelles seront automatiquement copiées dans ce nouveau budget mensuel.
+        ℹ️ <%= t('budget_form.copy_fixed_info') %>
       </p>
     </div>
 
     <div class="inline-flex gap-2">
-      <%= form.submit "Créer le budget", 
+      <%= form.submit t('budgets.create_budget'), 
           class: "rounded-lg py-3 px-5 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer" %>
-      <%= link_to "Annuler", monthly_budgets_path, 
+      <%= link_to t('common.cancel'), monthly_budgets_path, 
           class: "rounded-lg py-3 px-5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium" %>
     </div>
   <% end %>

@@ -4,15 +4,19 @@ class IncomesController < ApplicationController
 
   def new
     @income = @monthly_budget.incomes.build
-    # Pré-rempli la date avec le premier jour du mois
-    @income.date = Date.new(@monthly_budget.year, @monthly_budget.month, 1)
+    today = Date.today
+    if today.year == @monthly_budget.year && today.month == @monthly_budget.month
+      @income.date = today
+    else
+      @income.date = Date.new(@monthly_budget.year, @monthly_budget.month, 1)
+    end
   end
 
   def create
     @income = @monthly_budget.incomes.build(income_params)
 
     if @income.save
-      redirect_to @monthly_budget, notice: "💰 Revenu ajouté avec succès !"
+      redirect_to @monthly_budget, notice: t("messages.income_added")
     else
       render :new, status: :unprocessable_entity
     end
@@ -23,7 +27,7 @@ class IncomesController < ApplicationController
 
   def update
     if @income.update(income_params)
-      redirect_to @monthly_budget, notice: "✅ Revenu modifié avec succès !"
+      redirect_to @monthly_budget, notice: t("messages.income_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -31,13 +35,13 @@ class IncomesController < ApplicationController
 
   def destroy
     @income.destroy!
-    redirect_to @monthly_budget, notice: "🗑️ Revenu supprimé avec succès !"
+    redirect_to @monthly_budget, notice: t("messages.income_deleted")
   end
 
   private
 
   def set_monthly_budget
-    @monthly_budget = MonthlyBudget.find(params[:monthly_budget_id])
+    @monthly_budget = current_user.monthly_budgets.find(params[:monthly_budget_id])
   end
 
   def set_income

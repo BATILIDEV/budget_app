@@ -1,22 +1,28 @@
 Rails.application.routes.draw do
-  devise_for :users
+  # Locale switcher
+  scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
+    devise_for :users
 
-  root "dashboard#index"
-  get "dashboard", to: "dashboard#index"
+    root "dashboard#index"
+    get "dashboard", to: "dashboard#index"
 
-  resources :monthly_budgets do
-    member do
-      get "export_pdf"
-      get "export_excel"
+    resources :monthly_budgets do
+      member do
+        get "export_pdf"
+        get "export_excel"
+      end
+      collection do
+        get "statistics"
+      end
+      resources :incomes, only: [ :new, :create, :edit, :update, :destroy ]
+      resources :specific_expenses, only: [ :new, :create, :edit, :update, :destroy ]
     end
-    collection do
-      get "statistics"
-    end
-    resources :incomes, only: [ :new, :create, :edit, :update, :destroy ]
-    resources :specific_expenses, only: [ :new, :create, :edit, :update, :destroy ]
+
+    resources :fixed_expenses
   end
 
-  resources :fixed_expenses
+  # Redirect root to default locale
+  get "/", to: redirect("/#{I18n.default_locale}")
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

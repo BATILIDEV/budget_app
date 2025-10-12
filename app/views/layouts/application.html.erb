@@ -194,16 +194,32 @@
     </style>
   </head>
 
-  <body>
-  <%# Header minimaliste avec auth %>
+ <body>
+  <%# Header minimaliste avec auth et sélecteur de langue %>
   <% if user_signed_in? %>
     <div style="background: white; border-bottom: 1px solid #e8eaed; padding: 12px 24px;">
       <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
-        <%= link_to "Budget Manager", root_path, style: "font-weight: 500; color: #202124; text-decoration: none; font-size: 16px;" %>
+        <%= link_to t('budgets.title'), root_path, style: "font-weight: 500; color: #202124; text-decoration: none; font-size: 16px;" %>
         
         <div style="display: flex; align-items: center; gap: 16px;">
+          <%# Sélecteur de langue %>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <%= link_to "🇫🇷", url_for(locale: :fr), 
+                class: "btn",
+                style: "padding: 4px 8px; font-size: 18px; #{I18n.locale == :fr ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
+            <%= link_to "🇬🇧", url_for(locale: :en), 
+                class: "btn",
+                style: "padding: 4px 8px; font-size: 18px; #{I18n.locale == :en ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
+            <%= link_to "🇸🇦", url_for(locale: :ar), 
+                class: "btn",
+                style: "padding: 4px 8px; font-size: 18px; #{I18n.locale == :ar ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
+            <%= link_to "🇮🇩", url_for(locale: :id), 
+                class: "btn",
+                style: "padding: 4px 8px; font-size: 18px; #{I18n.locale == :id ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
+          </div>
+          
           <span style="color: #5f6368; font-size: 13px;"><%= current_user.email %></span>
-          <%= button_to "Se déconnecter", destroy_user_session_path, method: :delete, 
+          <%= button_to t('navigation.logout'), destroy_user_session_path, method: :delete, 
               class: "btn", 
               style: "padding: 6px 12px; font-size: 13px;" %>
         </div>

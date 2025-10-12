@@ -6,7 +6,6 @@ class MonthlyBudgetsController < ApplicationController
   end
 
   def show
-    # @monthly_budget déjà chargé par before_action
     respond_to do |format|
       format.html
       format.pdf { render_pdf }
@@ -22,7 +21,7 @@ class MonthlyBudgetsController < ApplicationController
     @monthly_budget = current_user.monthly_budgets.new(monthly_budget_params)
 
     if @monthly_budget.save
-      redirect_to @monthly_budget, notice: "Budget créé avec succès ! Les dépenses fixes ont été copiées."
+      redirect_to @monthly_budget, notice: t("messages.budget_created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -33,7 +32,7 @@ class MonthlyBudgetsController < ApplicationController
 
   def update
     if @monthly_budget.update(monthly_budget_params)
-      redirect_to @monthly_budget, notice: "Budget mis à jour avec succès."
+      redirect_to @monthly_budget, notice: t("messages.budget_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -41,7 +40,7 @@ class MonthlyBudgetsController < ApplicationController
 
   def destroy
     @monthly_budget.destroy!
-    redirect_to monthly_budgets_path, notice: "Budget supprimé avec succès."
+    redirect_to monthly_budgets_path, notice: t("messages.budget_deleted")
   end
 
   def statistics
