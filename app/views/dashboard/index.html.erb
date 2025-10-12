@@ -1,0 +1,319 @@
+<div class="w-full">
+  <%# Header avec sélecteur d'année %>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+    <div>
+      <h1>Dashboard</h1>
+      <p style="color: #5f6368; font-size: 13px;">Vue d'ensemble de vos finances</p>
+    </div>
+    
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <% if @available_years.any? %>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span style="color: #5f6368; font-size: 13px;">Année :</span>
+          <% @available_years.each do |year| %>
+            <%= link_to year, dashboard_path(year: year), 
+                class: "btn",
+                style: "#{@year == year ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
+          <% end %>
+        </div>
+      <% end %>
+      
+      <%= link_to "Voir tous les budgets", monthly_budgets_path, class: "btn" %>
+      <%= link_to "+ Nouveau budget", new_monthly_budget_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+
+  <% if @all_budgets.any? %>
+    <%# KPIs principaux %>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px;">
+      <div class="stat-box">
+        <div class="label">Revenus <%= @year %></div>
+        <div class="value number" style="font-size: 28px;">
+          <%= number_to_currency(@total_income_year, unit: "€", separator: ",", delimiter: " ", format: "%n%u", precision: 0) %>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; color: #5f6368;">
+          Moy. <%= number_to_currency(@avg_monthly_income, unit: "€", precision: 0) %>/mois
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="label">Dépenses <%= @year %></div>
+        <div class="value number" style="font-size: 28px;">
+          <%= number_to_currency(@total_expenses_year, unit: "€", separator: ",", delimiter: " ", format: "%n%u", precision: 0) %>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; color: #5f6368;">
+          Moy. <%= number_to_currency(@avg_monthly_expenses, unit: "€", precision: 0) %>/mois
+        </div>
+      </div>
+
+      <div class="stat-box" style="<%= @total_balance_year >= 0 ? 'border-color: #34a853;' : 'border-color: #ea4335;' %>">
+        <div class="label">Épargne <%= @year %></div>
+        <div class="value number" style="font-size: 28px; <%= @total_balance_year >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>">
+          <%= number_to_currency(@total_balance_year, unit: "€", separator: ",", delimiter: " ", format: "%n%u", precision: 0) %>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; color: #5f6368;">
+          Moy. <%= number_to_currency(@avg_monthly_balance, unit: "€", precision: 0) %>/mois
+        </div>
+      </div>
+
+      <div class="stat-box" style="<%= @savings_rate >= 20 ? 'border-color: #34a853;' : @savings_rate >= 10 ? 'border-color: #fbbc04;' : 'border-color: #ea4335;' %>">
+        <div class="label">Taux d'épargne</div>
+        <div class="value number" style="font-size: 36px; <%= @savings_rate >= 20 ? 'color: #34a853;' : @savings_rate >= 10 ? 'color: #fbbc04;' : 'color: #ea4335;' %>">
+          <%= @savings_rate %>%
+        </div>
+        <div style="margin-top: 8px; font-size: 11px; color: #5f6368;">
+          <%= @savings_rate >= 20 ? '✓ Excellent' : @savings_rate >= 10 ? '⚠ Correct' : '✗ À améliorer' %>
+        </div>
+      </div>
+    </div>
+
+    <%# Graphiques principaux %>
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px;">
+      <%# Graphique évolution %>
+      <div class="card">
+        <h2>Évolution sur 12 mois</h2>
+        <div style="position: relative; height: 350px; margin-top: 24px;">
+          <canvas id="evolutionChart"></canvas>
+        </div>
+      </div>
+
+      <%# Top catégories %>
+      <div class="card">
+        <h2>Top 5 catégories <%= @year %></h2>
+        <% if @top_categories.any? %>
+          <div style="position: relative; height: 280px; margin-top: 24px;">
+            <canvas id="topCategoriesChart"></canvas>
+          </div>
+          
+          <div style="border-top: 1px solid #e8eaed; padding-top: 16px; margin-top: 16px;">
+            <% @top_categories.each do |category, amount| %>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px;">
+                <span style="color: #5f6368;"><%= category %></span>
+                <span style="font-weight: 500;" class="number">
+                  <%= number_to_currency(amount, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p style="color: #5f6368; text-align: center; padding: 60px 0;">
+            Aucune dépense pour <%= @year %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Tableau comparatif mensuel %>
+    <div class="card">
+      <h2>Comparaison mois par mois - <%= @year %></h2>
+      
+      <% if @yearly_budgets.any? %>
+        <table style="margin-top: 16px;">
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th style="text-align: right;">Revenus</th>
+              <th style="text-align: right;">Dépenses</th>
+              <th style="text-align: right;">Solde</th>
+              <th style="text-align: center;">Taux épargne</th>
+              <th style="text-align: center;">vs Moy.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @yearly_budgets.each do |budget| %>
+              <% savings_rate = budget.total_incomes > 0 ? ((budget.balance / budget.total_incomes) * 100).round(1) : 0 %>
+              <% vs_avg = budget.balance - @avg_monthly_balance %>
+              <tr class="hover-bg">
+                <td><strong><%= Date::MONTHNAMES[budget.month] %></strong></td>
+                <td style="text-align: right;" class="number">
+                  <%= number_to_currency(budget.total_incomes, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+                </td>
+                <td style="text-align: right;" class="number">
+                  <%= number_to_currency(budget.total_expenses, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+                </td>
+                <td style="text-align: right; font-weight: 500; <%= budget.balance >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
+                  <%= number_to_currency(budget.balance, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+                </td>
+                <td style="text-align: center;">
+                  <span class="badge number" style="<%= savings_rate >= 20 ? 'background: #e8f5e9; color: #34a853; border-color: #34a853;' : savings_rate >= 10 ? 'background: #fff3e0; color: #fbbc04; border-color: #fbbc04;' : 'background: #fce4ec; color: #ea4335; border-color: #ea4335;' %>">
+                    <%= savings_rate %>%
+                  </span>
+                </td>
+                <td style="text-align: center; font-size: 12px;">
+                  <span style="<%= vs_avg >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>">
+                    <%= vs_avg >= 0 ? '+' : '' %><%= number_to_currency(vs_avg, unit: "€", precision: 0) %>
+                  </span>
+                </td>
+                <td style="text-align: right;">
+                  <%= link_to "Voir →", budget, style: "color: #202124; text-decoration: none; font-weight: 500;" %>
+                </td>
+              </tr>
+            <% end %>
+            
+            <%# Ligne totaux %>
+            <tr class="total-row">
+              <td style="font-weight: 600;">TOTAL</td>
+              <td style="text-align: right; font-weight: 600;" class="number">
+                <%= number_to_currency(@total_income_year, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+              </td>
+              <td style="text-align: right; font-weight: 600;" class="number">
+                <%= number_to_currency(@total_expenses_year, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+              </td>
+              <td style="text-align: right; font-weight: 600; <%= @total_balance_year >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
+                <%= number_to_currency(@total_balance_year, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
+              </td>
+              <td colspan="3"></td>
+            </tr>
+          </tbody>
+        </table>
+      <% else %>
+        <p style="color: #5f6368; text-align: center; padding: 60px 0;">
+          Aucun budget pour <%= @year %>. <%= link_to "Créer un budget", new_monthly_budget_path, style: "color: #202124; font-weight: 500;" %>
+        </p>
+      <% end %>
+    </div>
+
+    <%# JavaScript pour les graphiques %>
+    <script type="text/javascript">
+      document.addEventListener('DOMContentLoaded', function() {
+        // Graphique d'évolution
+        const evolutionCtx = document.getElementById('evolutionChart');
+        if (evolutionCtx) {
+          new Chart(evolutionCtx.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: [
+                <% @recent_budgets.each do |budget| %>
+                  '<%= budget.month_name[0..2] %> <%= budget.year %>',
+                <% end %>
+              ],
+              datasets: [
+                {
+                  label: 'Revenus',
+                  data: [<% @recent_budgets.each do |b| %><%= b.total_incomes.to_f %>,<% end %>],
+                  borderColor: '#34a853',
+                  backgroundColor: 'rgba(52, 168, 83, 0.1)',
+                  tension: 0.4,
+                  fill: true,
+                  borderWidth: 2
+                },
+                {
+                  label: 'Dépenses',
+                  data: [<% @recent_budgets.each do |b| %><%= b.total_expenses.to_f %>,<% end %>],
+                  borderColor: '#ea4335',
+                  backgroundColor: 'rgba(234, 67, 53, 0.1)',
+                  tension: 0.4,
+                  fill: true,
+                  borderWidth: 2
+                },
+                {
+                  label: 'Solde',
+                  data: [<% @recent_budgets.each do |b| %><%= b.balance.to_f %>,<% end %>],
+                  borderColor: '#202124',
+                  backgroundColor: 'rgba(32, 33, 36, 0.1)',
+                  tension: 0.4,
+                  fill: true,
+                  borderWidth: 2
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 12, boxHeight: 12, padding: 15, color: '#202124' } },
+                tooltip: {
+                  backgroundColor: '#202124',
+                  titleColor: '#ffffff',
+                  bodyColor: '#ffffff',
+                  borderColor: '#dadce0',
+                  borderWidth: 1,
+                  padding: 12,
+                  callbacks: {
+                    label: function(context) {
+                      return context.dataset.label + ': ' + 
+                             new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(context.parsed.y);
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  grid: { color: '#e8eaed', drawBorder: false },
+                  ticks: {
+                    font: { size: 11 },
+                    color: '#5f6368',
+                    callback: function(value) {
+                      return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(value);
+                    }
+                  }
+                },
+                x: {
+                  grid: { display: false, drawBorder: false },
+                  ticks: { font: { size: 11 }, color: '#5f6368' }
+                }
+              }
+            }
+          });
+        }
+
+        // Graphique top catégories
+        <% if @top_categories.any? %>
+          const topCatCtx = document.getElementById('topCategoriesChart');
+          if (topCatCtx) {
+            const grays = ['#202124', '#5f6368', '#80868b', '#9aa0a6', '#bdc1c6'];
+            
+            new Chart(topCatCtx.getContext('2d'), {
+              type: 'doughnut',
+              data: {
+                labels: <%= raw @top_categories.keys.to_json %>,
+                datasets: [{
+                  data: <%= raw @top_categories.values.to_json %>,
+                  backgroundColor: grays,
+                  borderWidth: 2,
+                  borderColor: '#ffffff'
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    backgroundColor: '#202124',
+                    titleColor: '#ffffff',
+                    bodyColor: '#ffffff',
+                    borderColor: '#dadce0',
+                    borderWidth: 1,
+                    callbacks: {
+                      label: function(context) {
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = ((context.parsed / total) * 100).toFixed(0);
+                        return context.label + ': ' + 
+                               new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(context.parsed) +
+                               ' (' + percentage + '%)';
+                      }
+                    }
+                  }
+                }
+              }
+            });
+          }
+        <% end %>
+      });
+    </script>
+
+  <% else %>
+    <%# Empty state %>
+    <div class="card" style="text-align: center; padding: 80px 24px;">
+      <h2>Bienvenue sur votre Dashboard !</h2>
+      <p style="color: #5f6368; margin: 16px 0 32px 0;">
+        Créez votre premier budget pour commencer à suivre vos finances.
+      </p>
+      <%= link_to "Créer un budget", new_monthly_budget_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

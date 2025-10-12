@@ -1,4 +1,6 @@
 class MonthlyBudget < ApplicationRecord
+  belongs_to :user
+
   # Relations
   has_many :monthly_fixed_expenses, dependent: :destroy
   has_many :specific_expenses, dependent: :destroy
@@ -63,13 +65,14 @@ class MonthlyBudget < ApplicationRecord
   end
 
   def copy_fixed_expenses
-    FixedExpense.find_each do |fixed_expense|
-      monthly_fixed_expenses.create!(
-        name: fixed_expense.name,
-        amount: fixed_expense.amount,
-        category: fixed_expense.category,
-        description: fixed_expense.description
-      )
+  # Copie uniquement les dépenses fixes de l'utilisateur
+  user.fixed_expenses.find_each do |fixed_expense|
+    monthly_fixed_expenses.create!(
+      name: fixed_expense.name,
+      amount: fixed_expense.amount,
+      category: fixed_expense.category,
+      description: fixed_expense.description
+    )
     end
   end
 end

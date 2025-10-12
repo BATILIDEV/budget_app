@@ -2,7 +2,7 @@ class MonthlyBudgetsController < ApplicationController
   before_action :set_monthly_budget, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @monthly_budgets = MonthlyBudget.order(year: :desc, month: :desc)
+    @monthly_budgets = current_user.monthly_budgets.order(year: :desc, month: :desc)
   end
 
   def show
@@ -10,11 +10,11 @@ class MonthlyBudgetsController < ApplicationController
   end
 
   def new
-    @monthly_budget = MonthlyBudget.new
+    @monthly_budget = current_user.monthly_budgets.new
   end
 
   def create
-    @monthly_budget = MonthlyBudget.new(monthly_budget_params)
+    @monthly_budget = current_user.monthly_budgets.new(monthly_budget_params)
 
     if @monthly_budget.save
       redirect_to @monthly_budget, notice: "Budget créé avec succès ! Les dépenses fixes ont été copiées."
@@ -40,13 +40,13 @@ class MonthlyBudgetsController < ApplicationController
   end
 
   def statistics
-    @monthly_budgets = MonthlyBudget.order(year: :asc, month: :asc).limit(12)
+    @monthly_budgets = current_user.monthly_budgets.order(year: :asc, month: :asc).limit(12)
   end
 
   private
 
   def set_monthly_budget
-    @monthly_budget = MonthlyBudget.find(params[:id])
+    @monthly_budget = current_user.monthly_budgets.find(params[:id])
   end
 
   def monthly_budget_params

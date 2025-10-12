@@ -1,0 +1,39 @@
+<div style="max-width: 400px; margin: 80px auto;">
+  <div class="card">
+    <h2 style="text-align: center; margin-bottom: 24px;">Créer un compte</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div style="margin-bottom: 16px;">
+        <%= f.label :email, style: "display: block; margin-bottom: 8px; font-weight: 500; font-size: 13px; color: #5f6368;" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email",
+            style: "width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 4px; font-size: 14px;",
+            class: "hover-border" %>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <%= f.label :password, "Mot de passe", style: "display: block; margin-bottom: 8px; font-weight: 500; font-size: 13px; color: #5f6368;" %>
+        <% if @minimum_password_length %>
+          <span style="font-size: 12px; color: #5f6368;">(minimum <%= @minimum_password_length %> caractères)</span>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password",
+            style: "width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 4px; font-size: 14px;",
+            class: "hover-border" %>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <%= f.label :password_confirmation, "Confirmation", style: "display: block; margin-bottom: 8px; font-weight: 500; font-size: 13px; color: #5f6368;" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password",
+            style: "width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 4px; font-size: 14px;",
+            class: "hover-border" %>
+      </div>
+
+      <%= f.submit "S'inscrire", class: "btn btn-primary", style: "width: 100%; justify-content: center;" %>
+    <% end %>
+
+    <div style="margin-top: 24px; text-align: center;">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

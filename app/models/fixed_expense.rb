@@ -1,4 +1,6 @@
 class FixedExpense < ApplicationRecord
+  belongs_to :user
+
   # Validations
   validates :name, presence: true, length: { minimum: 2, maximum: 100 }
   validates :amount, presence: true, numericality: { greater_than: 0 }
