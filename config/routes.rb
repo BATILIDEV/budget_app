@@ -1,13 +1,14 @@
 Rails.application.routes.draw do
   devise_for :users
 
-  # Dashboard comme page d'accueil
   root "dashboard#index"
-
-  # Dashboard
   get "dashboard", to: "dashboard#index"
 
   resources :monthly_budgets do
+    member do
+      get "export_pdf"
+      get "export_excel"
+    end
     collection do
       get "statistics"
     end

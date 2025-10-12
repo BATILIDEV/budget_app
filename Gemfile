@@ -40,6 +40,14 @@ gem "thruster", require: false
 # Authentication
 gem "devise"
 
+# Export PDF
+gem "prawn"
+gem "prawn-table"
+
+# Export Excel
+gem "caxlsx"
+gem "caxlsx_rails"
+
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 

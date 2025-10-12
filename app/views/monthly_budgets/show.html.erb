@@ -5,25 +5,31 @@
     </div>
   <% end %>
 
-  <%# Header %>
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
-    <div style="display: flex; align-items: center; gap: 16px;">
-      <%= link_to monthly_budgets_path, style: "color: #5f6368; text-decoration: none; font-size: 20px;" do %>
-        ←
-      <% end %>
-      <div>
-        <h1><%= @monthly_budget.formatted_month_year %></h1>
-        <p style="color: #5f6368; font-size: 13px;">Budget mensuel détaillé</p>
-      </div>
-    </div>
-    
-    <div style="display: flex; gap: 12px;">
-      <%= link_to "Modifier", edit_monthly_budget_path(@monthly_budget), class: "btn" %>
-      <%= button_to "Supprimer", @monthly_budget, method: :delete, class: "btn",
-          style: "color: #ea4335;",
-          form: { data: { turbo_confirm: "Supprimer ce budget ?" } } %>
+<%# Header %>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <%= link_to monthly_budgets_path, style: "color: #5f6368; text-decoration: none; font-size: 20px;" do %>
+      ←
+    <% end %>
+    <div>
+      <h1><%= @monthly_budget.formatted_month_year %></h1>
+      <p style="color: #5f6368; font-size: 13px;">Budget mensuel détaillé</p>
     </div>
   </div>
+  
+  <div style="display: flex; gap: 12px;">
+    <%= link_to "📄 PDF", monthly_budget_path(@monthly_budget, format: :pdf), 
+        class: "btn", 
+        style: "display: inline-flex; align-items: center; gap: 8px;" %>
+    <%= link_to "📊 Excel", monthly_budget_path(@monthly_budget, format: :xlsx), 
+        class: "btn", 
+        style: "display: inline-flex; align-items: center; gap: 8px;" %>
+    <%= link_to "Modifier", edit_monthly_budget_path(@monthly_budget), class: "btn" %>
+    <%= button_to "Supprimer", @monthly_budget, method: :delete, class: "btn",
+        style: "color: #ea4335;",
+        form: { data: { turbo_confirm: "Supprimer ce budget ?" } } %>
+  </div>
+</div>
 
   <%# Layout principal %>
   <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">

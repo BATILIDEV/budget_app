@@ -1,5 +1,5 @@
 class MonthlyBudgetsController < ApplicationController
-  before_action :set_monthly_budget, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_monthly_budget, only: [ :show, :edit, :update, :destroy, :export_pdf, :export_excel ]
 
   def index
     @monthly_budgets = current_user.monthly_budgets.order(year: :desc, month: :desc)
@@ -7,6 +7,11 @@ class MonthlyBudgetsController < ApplicationController
 
   def show
     # @monthly_budget déjà chargé par before_action
+    respond_to do |format|
+      format.html
+      format.pdf { render_pdf }
+      format.xlsx { render_excel }
+    end
   end
 
   def new
@@ -43,6 +48,14 @@ class MonthlyBudgetsController < ApplicationController
     @monthly_budgets = current_user.monthly_budgets.order(year: :asc, month: :asc).limit(12)
   end
 
+  def export_pdf
+    render_pdf
+  end
+
+  def export_excel
+    render_excel
+  end
+
   private
 
   def set_monthly_budget
@@ -51,5 +64,21 @@ class MonthlyBudgetsController < ApplicationController
 
   def monthly_budget_params
     params.require(:monthly_budget).permit(:month, :year, :name)
+  end
+
+  def render_pdf
+    pdf = MonthlyBudgetPdf.new(@monthly_budget)
+    send_data pdf.render,
+              filename: "budget_#{@monthly_budget.formatted_month_year.parameterize}.pdf",
+              type: "application/pdf",
+              disposition: "attachment"
+  end
+
+  def render_excel
+    respond_to do |format|
+      format.xlsx {
+        response.headers["Content-Disposition"] = "attachment; filename=budget_#{@monthly_budget.formatted_month_year.parameterize}.xlsx"
+      }
+    end
   end
 end
