@@ -1,44 +1,52 @@
 <div class="w-full">
-  <div class="mb-6">
-    <%= link_to "← Retour aux budgets", monthly_budgets_path, class: "text-blue-600 hover:underline" %>
+  <%# Header %>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <%= link_to monthly_budgets_path, style: "color: #5f6368; text-decoration: none; font-size: 20px;" do %>
+        ←
+      <% end %>
+      <div>
+        <h1>Statistiques</h1>
+        <p style="color: #5f6368; font-size: 13px;">Évolution de vos budgets</p>
+      </div>
+    </div>
   </div>
 
-  <h1 class="font-bold text-4xl mb-6">📈 Statistiques & Évolution</h1>
-
   <% if @monthly_budgets.any? %>
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-      <h2 class="text-2xl font-bold mb-4">Évolution sur les derniers mois</h2>
-      <div style="position: relative; height: 400px;">
+    <%# Graphique d'évolution %>
+    <div class="card" style="margin-bottom: 24px;">
+      <h2>Évolution sur les derniers mois</h2>
+      <div style="position: relative; height: 400px; margin-top: 24px;">
         <canvas id="evolutionChart"></canvas>
       </div>
     </div>
 
     <%# Tableau récapitulatif %>
-    <div class="bg-white shadow rounded-lg p-6">
-      <h2 class="text-2xl font-bold mb-4">📊 Récapitulatif</h2>
-      <table class="min-w-full">
-        <thead class="bg-gray-50">
+    <div class="card">
+      <h2>Récapitulatif</h2>
+      <table>
+        <thead>
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mois</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Revenus</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dépenses</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Solde</th>
+            <th>Mois</th>
+            <th style="text-align: right;">Revenus</th>
+            <th style="text-align: right;">Dépenses</th>
+            <th style="text-align: right;">Solde</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200">
+        <tbody>
           <% @monthly_budgets.each do |budget| %>
-            <tr class="hover:bg-gray-50">
-              <td class="px-6 py-4">
-                <%= link_to budget.formatted_month_year, budget, class: "text-blue-600 hover:underline" %>
+            <tr class="hover-bg">
+              <td>
+                <%= link_to budget.formatted_month_year, budget, style: "color: #202124; text-decoration: none; font-weight: 500;" %>
               </td>
-              <td class="px-6 py-4 text-green-600 font-semibold">
-                <%= number_to_currency(budget.total_incomes, unit: "€", separator: ",", delimiter: " ", format: "%n %u") %>
+              <td style="text-align: right; color: #34a853; font-weight: 500;" class="number">
+                <%= number_to_currency(budget.total_incomes, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
               </td>
-              <td class="px-6 py-4 text-orange-600 font-semibold">
-                <%= number_to_currency(budget.total_expenses, unit: "€", separator: ",", delimiter: " ", format: "%n %u") %>
+              <td style="text-align: right; font-weight: 500;" class="number">
+                <%= number_to_currency(budget.total_expenses, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
               </td>
-              <td class="px-6 py-4 font-bold <%= budget.balance >= 0 ? 'text-blue-600' : 'text-red-600' %>">
-                <%= number_to_currency(budget.balance, unit: "€", separator: ",", delimiter: " ", format: "%n %u") %>
+              <td style="text-align: right; font-weight: 500; <%= budget.balance >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
+                <%= number_to_currency(budget.balance, unit: "€", separator: ",", delimiter: " ", format: "%n%u") %>
               </td>
             </tr>
           <% end %>
@@ -66,10 +74,11 @@
                       <%= budget.total_incomes.to_f %>,
                     <% end %>
                   ],
-                  borderColor: 'rgba(75, 192, 192, 1)',
-                  backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                  borderColor: '#34a853',
+                  backgroundColor: 'rgba(52, 168, 83, 0.1)',
                   tension: 0.4,
-                  fill: true
+                  fill: true,
+                  borderWidth: 2
                 },
                 {
                   label: 'Dépenses',
@@ -78,10 +87,11 @@
                       <%= budget.total_expenses.to_f %>,
                     <% end %>
                   ],
-                  borderColor: 'rgba(255, 99, 132, 1)',
-                  backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                  borderColor: '#5f6368',
+                  backgroundColor: 'rgba(95, 99, 104, 0.1)',
                   tension: 0.4,
-                  fill: true
+                  fill: true,
+                  borderWidth: 2
                 },
                 {
                   label: 'Solde',
@@ -90,10 +100,11 @@
                       <%= budget.balance.to_f %>,
                     <% end %>
                   ],
-                  borderColor: 'rgba(54, 162, 235, 1)',
-                  backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                  borderColor: '#202124',
+                  backgroundColor: 'rgba(32, 33, 36, 0.1)',
                   tension: 0.4,
-                  fill: true
+                  fill: true,
+                  borderWidth: 2
                 }
               ]
             },
@@ -107,8 +118,25 @@
               plugins: {
                 legend: {
                   position: 'top',
+                  labels: {
+                    font: {
+                      size: 12,
+                      family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto'
+                    },
+                    boxWidth: 12,
+                    boxHeight: 12,
+                    padding: 15,
+                    color: '#202124'
+                  }
                 },
                 tooltip: {
+                  backgroundColor: '#202124',
+                  titleColor: '#ffffff',
+                  bodyColor: '#ffffff',
+                  borderColor: '#dadce0',
+                  borderWidth: 1,
+                  padding: 12,
+                  displayColors: true,
                   callbacks: {
                     label: function(context) {
                       let label = context.dataset.label || '';
@@ -117,7 +145,8 @@
                       }
                       label += new Intl.NumberFormat('fr-FR', { 
                         style: 'currency', 
-                        currency: 'EUR' 
+                        currency: 'EUR',
+                        minimumFractionDigits: 0
                       }).format(context.parsed.y);
                       return label;
                     }
@@ -127,7 +156,16 @@
               scales: {
                 y: {
                   beginAtZero: true,
+                  grid: {
+                    color: '#e8eaed',
+                    drawBorder: false
+                  },
                   ticks: {
+                    font: {
+                      size: 11,
+                      family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto'
+                    },
+                    color: '#5f6368',
                     callback: function(value) {
                       return new Intl.NumberFormat('fr-FR', { 
                         style: 'currency', 
@@ -135,6 +173,19 @@
                         minimumFractionDigits: 0
                       }).format(value);
                     }
+                  }
+                },
+                x: {
+                  grid: {
+                    display: false,
+                    drawBorder: false
+                  },
+                  ticks: {
+                    font: {
+                      size: 11,
+                      family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto'
+                    },
+                    color: '#5f6368'
                   }
                 }
               }
@@ -144,10 +195,12 @@
       });
     </script>
   <% else %>
-    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
-      <p class="text-yellow-700">
-        ℹ️ Aucun budget disponible pour afficher les statistiques. Créez au moins un budget pour voir l'évolution.
+    <div class="card" style="text-align: center; padding: 80px 24px;">
+      <h2>Aucun budget disponible</h2>
+      <p style="color: #5f6368; margin: 16px 0 32px 0;">
+        Créez au moins un budget pour voir les statistiques.
       </p>
+      <%= link_to "Créer un budget", new_monthly_budget_path, class: "btn btn-primary" %>
     </div>
   <% end %>
 </div>
