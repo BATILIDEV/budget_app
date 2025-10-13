@@ -35,4 +35,4 @@
 /config/credentials/*.key
 
 # Ignore database.yml in production
-/config/database.yml
+/config/database.ym
