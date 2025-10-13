@@ -30,5 +30,9 @@
 
 /public/assets
 
-# Ignore master key for decrypting credentials and more.
+# Ignore master key
 /config/master.key
+/config/credentials/*.key
+
+# Ignore database.yml in production
+/config/database.yml
