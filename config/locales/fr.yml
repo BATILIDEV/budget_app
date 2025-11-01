@@ -67,7 +67,37 @@ fr:
     no_specific_expenses: "Aucune dépense spécifique ce mois-ci"
     no_incomes: "Aucun revenu enregistré"
     add_expenses_for_chart: "Ajoutez des dépenses pour voir le graphique"
-    
+
+  exports:
+    summary: "Résumé"
+    total_incomes: "Revenus totaux"
+    fixed_expenses: "Dépenses fixes"
+    specific_expenses: "Dépenses spécifiques"
+    total_expenses: "Total dépenses"
+    balance: "Solde"
+    final_balance: "SOLDE FINAL"
+    page_count: "Page <page> sur <total>"
+    no_fixed_expenses: "Aucune dépense fixe"
+    no_specific_expenses: "Aucune dépense spécifique"
+    no_incomes: "Aucun revenu"
+    send_by_email: "Envoyer par email"
+
+  mailer:
+    budget:
+      subject: "Votre budget pour %{month}"
+      greeting: "Bonjour %{name},"
+      body: "Vous trouverez ci-joint votre budget détaillé pour le mois sélectionné."
+      attachment: "Le fichier complet avec tous les détails est joint à cet email."
+      footer: "Cet email a été généré automatiquement par Budget Manager"
+      send_pdf: "📧 Envoyer PDF"
+      send_excel: "📧 Envoyer Excel"
+      email_label: "Adresse email"
+      email_placeholder: "exemple@email.com"
+      send_button: "Envoyer"
+      cancel: "Annuler"
+      success: "Email envoyé avec succès à %{email}"
+      error: "Erreur lors de l'envoi de l'email"
+
   budget_form:
     select_month: "Sélectionnez un mois"
     select_category: "Sélectionnez une catégorie"
@@ -102,16 +132,30 @@ fr:
     no_data: "Aucun budget disponible pour afficher les statistiques. Créez au moins un budget pour voir l'évolution."
     
   categories:
-    housing: "Logement"
-    bills: "Factures"
-    insurance: "Assurance"
+    title: "Catégories"
+    subtitle: "Gestion des catégories de dépenses"
+    new_category: "Nouvelle catégorie"
+    edit_category: "Modifier la catégorie"
+    no_categories: "Aucune catégorie créée. Commencez par en créer une !"
+    name_label: "Nom de la catégorie"
+    icon_label: "Icône (optionnel)"
+    color_label: "Couleur (optionnel)"
+    cannot_delete: "Impossible de supprimer cette catégorie car elle est utilisée par des dépenses"
+
+    # Catégories par défaut
+    logement: "Logement"
+    factures: "Factures"
+    assurance: "Assurance"
     transport: "Transport"
-    subscriptions: "Abonnements"
-    food: "Alimentation"
-    leisure: "Loisirs"
-    health: "Santé"
-    education: "Éducation"
-    other: "Autre"
+    abonnements: "Abonnements"
+    alimentation: "Alimentation"
+    loisirs: "Loisirs"
+    epargne: "Épargne"
+    formation: "Formation"
+    crédit: "Crédit"
+    santé: "Santé"
+    charité: "Charité"
+    autre: "Autre"
     
   common:
     back: "Retour"

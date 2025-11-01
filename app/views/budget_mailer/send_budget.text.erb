@@ -1,0 +1,21 @@
+<%= t('budgets.title') %> - <%= @monthly_budget.formatted_month_year %>
+================================================================================
+
+<%= t('mailer.budget.greeting', name: @user.email) %>
+
+<%= t('mailer.budget.body') %>
+
+<%= t('exports.summary') %>
+----------------------------------------
+
+<%= t('exports.total_incomes') %>: <%= number_to_currency(@monthly_budget.total_incomes, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
+<%= t('exports.fixed_expenses') %>: <%= number_to_currency(@monthly_budget.total_fixed_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
+<%= t('exports.specific_expenses') %>: <%= number_to_currency(@monthly_budget.total_specific_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
+<%= t('exports.total_expenses') %>: <%= number_to_currency(@monthly_budget.total_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
+
+<%= t('exports.balance') %>: <%= number_to_currency(@monthly_budget.balance, unit: "€", precision: 2, separator: ",", delimiter: " ") %>
+
+<%= t('mailer.budget.attachment') %>
+
+----------------------------------------
+<%= t('mailer.budget.footer') %>

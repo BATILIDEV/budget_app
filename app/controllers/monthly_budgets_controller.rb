@@ -1,8 +1,8 @@
 class MonthlyBudgetsController < ApplicationController
-  before_action :set_monthly_budget, only: [ :show, :edit, :update, :destroy, :export_pdf, :export_excel ]
+  before_action :set_monthly_budget, only: [ :show, :edit, :update, :destroy, :export_pdf, :export_excel, :send_email ]
 
   def index
-    @monthly_budgets = current_user.monthly_budgets.order(year: :desc, month: :desc)
+    redirect_to dashboard_path
   end
 
   def show
@@ -53,6 +53,23 @@ class MonthlyBudgetsController < ApplicationController
 
   def export_excel
     render_excel
+  end
+
+  def send_email
+    recipient_email = params[:email]
+    format = params[:format_type]&.to_sym || :pdf
+
+    if recipient_email.blank?
+      redirect_to @monthly_budget, alert: t('mailer.budget.error')
+      return
+    end
+
+    begin
+      BudgetMailer.send_budget(@monthly_budget, recipient_email, format: format).deliver_now
+      redirect_to @monthly_budget, notice: t('mailer.budget.success', email: recipient_email)
+    rescue => e
+      redirect_to @monthly_budget, alert: "#{t('mailer.budget.error')}: #{e.message}"
+    end
   end
 
   private

@@ -11,21 +11,20 @@
         <div style="display: flex; gap: 8px; align-items: center;">
           <span style="color: #5f6368; font-size: 13px;"><%= t('dashboard.year') %> :</span>
           <% @available_years.each do |year| %>
-            <%= link_to year, dashboard_path(year: year), 
+            <%= link_to year, dashboard_path(year: year),
                 class: "btn",
                 style: "#{@year == year ? 'background: #202124; color: white; border-color: #202124;' : ''}" %>
           <% end %>
         </div>
       <% end %>
-      
-      <%= link_to t('dashboard.view_all_budgets'), monthly_budgets_path, class: "btn" %>
+
       <%= link_to "+ #{t('navigation.new_budget')}", new_monthly_budget_path, class: "btn btn-primary" %>
     </div>
   </div>
 
   <% if @all_budgets.any? %>
     <%# KPIs principaux %>
-    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px;">
       <div class="stat-box">
         <div class="label"><%= t('dashboard.income_year', year: @year) %></div>
         <div class="value number" style="font-size: 28px;">
@@ -43,26 +42,6 @@
         </div>
         <div style="margin-top: 8px; font-size: 12px; color: #5f6368;">
           <%= t('dashboard.average_per_month', amount: number_to_currency(@avg_monthly_expenses, unit: "€", precision: 0)) %>
-        </div>
-      </div>
-
-      <div class="stat-box" style="<%= @total_balance_year >= 0 ? 'border-color: #34a853;' : 'border-color: #ea4335;' %>">
-        <div class="label"><%= t('dashboard.savings_year', year: @year) %></div>
-        <div class="value number" style="font-size: 28px; <%= @total_balance_year >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>">
-          <%= number_to_currency(@total_balance_year, unit: "€", separator: ",", delimiter: " ", format: "%n%u", precision: 0) %>
-        </div>
-        <div style="margin-top: 8px; font-size: 12px; color: #5f6368;">
-          <%= t('dashboard.average_per_month', amount: number_to_currency(@avg_monthly_balance, unit: "€", precision: 0)) %>
-        </div>
-      </div>
-
-      <div class="stat-box" style="<%= @savings_rate >= 20 ? 'border-color: #34a853;' : @savings_rate >= 10 ? 'border-color: #fbbc04;' : 'border-color: #ea4335;' %>">
-        <div class="label"><%= t('dashboard.savings_rate') %></div>
-        <div class="value number" style="font-size: 36px; <%= @savings_rate >= 20 ? 'color: #34a853;' : @savings_rate >= 10 ? 'color: #fbbc04;' : 'color: #ea4335;' %>">
-          <%= @savings_rate %>%
-        </div>
-        <div style="margin-top: 8px; font-size: 11px; color: #5f6368;">
-          <%= @savings_rate >= 20 ? "✓ #{t('dashboard.excellent')}" : @savings_rate >= 10 ? "⚠ #{t('dashboard.correct')}" : "✗ #{t('dashboard.to_improve')}" %>
         </div>
       </div>
     </div>
@@ -115,15 +94,11 @@
               <th style="text-align: right;"><%= t('budgets.incomes') %></th>
               <th style="text-align: right;"><%= t('budgets.total_expenses') %></th>
               <th style="text-align: right;"><%= t('budgets.balance') %></th>
-              <th style="text-align: center;"><%= t('dashboard.savings_rate') %></th>
-              <th style="text-align: center;">vs Moy.</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <% @yearly_budgets.each do |budget| %>
-              <% savings_rate = budget.total_incomes > 0 ? ((budget.balance / budget.total_incomes) * 100).round(1) : 0 %>
-              <% vs_avg = budget.balance - @avg_monthly_balance %>
               <tr class="hover-bg">
                 <td><strong><%= budget.month_name %></strong></td>
                 <td style="text-align: right;" class="number">
@@ -135,22 +110,12 @@
                 <td style="text-align: right; font-weight: 500; <%= budget.balance >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
                   <%= number_to_currency(budget.balance, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
                 </td>
-                <td style="text-align: center;">
-                  <span class="badge number" style="<%= savings_rate >= 20 ? 'background: #e8f5e9; color: #34a853; border-color: #34a853;' : savings_rate >= 10 ? 'background: #fff3e0; color: #fbbc04; border-color: #fbbc04;' : 'background: #fce4ec; color: #ea4335; border-color: #ea4335;' %>">
-                    <%= savings_rate %>%
-                  </span>
-                </td>
-                <td style="text-align: center; font-size: 12px;">
-                  <span style="<%= vs_avg >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>">
-                    <%= vs_avg >= 0 ? '+' : '' %><%= number_to_currency(vs_avg, unit: "€", precision: 0) %>
-                  </span>
-                </td>
                 <td style="text-align: right;">
                   <%= link_to "#{t('budgets.view_details')} →", budget, style: "color: #202124; text-decoration: none; font-weight: 500;" %>
                 </td>
               </tr>
             <% end %>
-            
+
             <%# Ligne totaux %>
             <tr class="total-row">
               <td style="font-weight: 600;"><%= t('budget_show.total').upcase %></td>
@@ -163,7 +128,7 @@
               <td style="text-align: right; font-weight: 600; <%= @total_balance_year >= 0 ? 'color: #34a853;' : 'color: #ea4335;' %>" class="number">
                 <%= number_to_currency(@total_balance_year, unit: "€", precision: 0, separator: ",", delimiter: " ") %>
               </td>
-              <td colspan="3"></td>
+              <td></td>
             </tr>
           </tbody>
         </table>

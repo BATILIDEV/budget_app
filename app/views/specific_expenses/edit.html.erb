@@ -40,20 +40,11 @@
     </div>
 
     <div class="my-5">
-      <%= form.label :category, t('budget_show.category'), class: "block font-medium mb-2" %>
-      <%= form.select :category, 
-          [
-            [t('categories.housing'), 'Logement'],
-            [t('categories.bills'), 'Factures'],
-            [t('categories.insurance'), 'Assurance'],
-            [t('categories.transport'), 'Transport'],
-            [t('categories.subscriptions'), 'Abonnements'],
-            [t('categories.food'), 'Alimentation'],
-            [t('categories.leisure'), 'Loisirs'],
-            [t('categories.health'), 'Santé'],
-            [t('categories.education'), 'Éducation'],
-            [t('categories.other'), 'Autre']
-          ],
+      <%= form.label :category_id, t('budget_show.category'), class: "block font-medium mb-2" %>
+      <%= form.collection_select :category_id,
+          current_user.categories.ordered,
+          :id,
+          :name,
           {},
           class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
     </div>

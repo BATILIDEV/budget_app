@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: #202124;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      background: #202124;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .content {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 0 0 8px 8px;
+    }
+    .summary {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #202124;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e8eaed;
+    }
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      font-size: 18px;
+      padding-top: 16px;
+    }
+    .positive { color: #34a853; }
+    .negative { color: #ea4335; }
+    .footer {
+      text-align: center;
+      color: #5f6368;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 style="margin: 0;"><%= t('budgets.title') %></h1>
+    <p style="margin: 10px 0 0 0;"><%= @monthly_budget.formatted_month_year %></p>
+  </div>
+
+  <div class="content">
+    <p><%= t('mailer.budget.greeting', name: @user.email) %></p>
+
+    <p><%= t('mailer.budget.body') %></p>
+
+    <div class="summary">
+      <h2 style="margin-top: 0;"><%= t('exports.summary') %></h2>
+
+      <div class="summary-row">
+        <span><%= t('exports.total_incomes') %></span>
+        <strong><%= number_to_currency(@monthly_budget.total_incomes, unit: "€", precision: 2, separator: ",", delimiter: " ") %></strong>
+      </div>
+
+      <div class="summary-row">
+        <span><%= t('exports.fixed_expenses') %></span>
+        <strong><%= number_to_currency(@monthly_budget.total_fixed_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %></strong>
+      </div>
+
+      <div class="summary-row">
+        <span><%= t('exports.specific_expenses') %></span>
+        <strong><%= number_to_currency(@monthly_budget.total_specific_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %></strong>
+      </div>
+
+      <div class="summary-row">
+        <span><%= t('exports.total_expenses') %></span>
+        <strong><%= number_to_currency(@monthly_budget.total_expenses, unit: "€", precision: 2, separator: ",", delimiter: " ") %></strong>
+      </div>
+
+      <div class="summary-row <%= @monthly_budget.balance >= 0 ? 'positive' : 'negative' %>">
+        <span><%= t('exports.balance') %></span>
+        <strong><%= number_to_currency(@monthly_budget.balance, unit: "€", precision: 2, separator: ",", delimiter: " ") %></strong>
+      </div>
+    </div>
+
+    <p><%= t('mailer.budget.attachment') %></p>
+  </div>
+
+  <div class="footer">
+    <p><%= t('mailer.budget.footer') %></p>
+  </div>
+</body>
+</html>

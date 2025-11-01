@@ -57,6 +57,6 @@ class FixedExpensesController < ApplicationController
   end
 
   def fixed_expense_params
-    params.require(:fixed_expense).permit(:name, :amount, :category, :description)
+    params.require(:fixed_expense).permit(:name, :amount, :category_id, :description)
   end
 end

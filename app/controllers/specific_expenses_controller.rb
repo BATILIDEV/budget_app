@@ -49,6 +49,6 @@ class SpecificExpensesController < ApplicationController
   end
 
   def specific_expense_params
-    params.require(:specific_expense).permit(:name, :amount, :category, :description, :date)
+    params.require(:specific_expense).permit(:name, :amount, :category_id, :description, :date)
   end
 end

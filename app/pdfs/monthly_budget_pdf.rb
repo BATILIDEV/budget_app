@@ -11,7 +11,7 @@ class MonthlyBudgetPdf
 
   def build_pdf
     # En-tête
-    text "Budget Manager", size: 24, style: :bold, align: :center
+    text I18n.t('budgets.title'), size: 24, style: :bold, align: :center
     move_down 10
     text @monthly_budget.formatted_month_year, size: 18, align: :center, color: "5f6368"
     move_down 20
@@ -38,7 +38,7 @@ class MonthlyBudgetPdf
     final_totals_section
 
     # Footer
-    number_pages "Page <page> sur <total>",
+    number_pages I18n.t('exports.page_count'),
                  at: [ bounds.right - 150, 0 ],
                  align: :right,
                  size: 9,
@@ -46,19 +46,19 @@ class MonthlyBudgetPdf
   end
 
   def summary_section
-  text "Résumé", size: 16, style: :bold
+  text I18n.t('exports.summary'), size: 16, style: :bold
   move_down 10
 
   balance_value = @monthly_budget.balance
   balance_color = balance_value >= 0 ? "e8f5e9" : "fce4ec"
 
   data = [
-    [ "Revenus totaux", format_currency(@monthly_budget.total_incomes) ],
-    [ "Dépenses fixes", format_currency(@monthly_budget.total_fixed_expenses) ],
-    [ "Dépenses spécifiques", format_currency(@monthly_budget.total_specific_expenses) ],
-    [ "Total dépenses", format_currency(@monthly_budget.total_expenses) ],
+    [ I18n.t('exports.total_incomes'), format_currency(@monthly_budget.total_incomes) ],
+    [ I18n.t('exports.fixed_expenses'), format_currency(@monthly_budget.total_fixed_expenses) ],
+    [ I18n.t('exports.specific_expenses'), format_currency(@monthly_budget.total_specific_expenses) ],
+    [ I18n.t('exports.total_expenses'), format_currency(@monthly_budget.total_expenses) ],
     [ "", "" ],
-    [ "Solde", format_currency(balance_value) ]
+    [ I18n.t('exports.balance'), format_currency(balance_value) ]
   ]
 
     table(data, width: bounds.width, cell_style: { borders: [], padding: [ 5, 10 ] }) do
@@ -70,21 +70,21 @@ class MonthlyBudgetPdf
   end
 
   def fixed_expenses_section
-    text "Dépenses fixes", size: 14, style: :bold
+    text I18n.t('exports.fixed_expenses'), size: 14, style: :bold
     move_down 10
 
     if @monthly_budget.monthly_fixed_expenses.any?
-      data = [ [ "Nom", "Catégorie", "Montant" ] ]
+      data = [ [ I18n.t('budget_show.name'), I18n.t('budget_show.category'), I18n.t('budget_show.amount') ] ]
 
       @monthly_budget.monthly_fixed_expenses.each do |expense|
         data << [
           expense.name,
-          expense.category,
+          expense.category.translated_name,
           format_currency(expense.amount)
         ]
       end
 
-      data << [ "", "TOTAL", format_currency(@monthly_budget.total_fixed_expenses) ]
+      data << [ "", I18n.t('budget_show.total').upcase, format_currency(@monthly_budget.total_fixed_expenses) ]
 
       table(data, width: bounds.width, header: true) do
         row(0).font_style = :bold
@@ -94,27 +94,27 @@ class MonthlyBudgetPdf
         columns(2).align = :right
       end
     else
-      text "Aucune dépense fixe", color: "5f6368", style: :italic
+      text I18n.t('exports.no_fixed_expenses'), color: "5f6368", style: :italic
     end
   end
 
   def specific_expenses_section
-    text "Dépenses spécifiques", size: 14, style: :bold
+    text I18n.t('exports.specific_expenses'), size: 14, style: :bold
     move_down 10
 
     if @monthly_budget.specific_expenses.any?
-      data = [ [ "Nom", "Catégorie", "Date", "Montant" ] ]
+      data = [ [ I18n.t('budget_show.name'), I18n.t('budget_show.category'), I18n.t('budget_show.date'), I18n.t('budget_show.amount') ] ]
 
       @monthly_budget.specific_expenses.ordered_by_date.each do |expense|
         data << [
           expense.name,
-          expense.category,
+          expense.category.translated_name,
           expense.date.strftime("%d/%m/%Y"),
           format_currency(expense.amount)
         ]
       end
 
-      data << [ "", "", "TOTAL", format_currency(@monthly_budget.total_specific_expenses) ]
+      data << [ "", "", I18n.t('budget_show.total').upcase, format_currency(@monthly_budget.total_specific_expenses) ]
 
       table(data, width: bounds.width, header: true) do
         row(0).font_style = :bold
@@ -124,16 +124,16 @@ class MonthlyBudgetPdf
         columns(3).align = :right
       end
     else
-      text "Aucune dépense spécifique", color: "5f6368", style: :italic
+      text I18n.t('exports.no_specific_expenses'), color: "5f6368", style: :italic
     end
   end
 
   def incomes_section
-    text "Revenus", size: 14, style: :bold
+    text I18n.t('budget_show.incomes_title'), size: 14, style: :bold
     move_down 10
 
     if @monthly_budget.incomes.any?
-      data = [ [ "Nom", "Date", "Montant" ] ]
+      data = [ [ I18n.t('budget_show.name'), I18n.t('budget_show.date'), I18n.t('budget_show.amount') ] ]
 
       @monthly_budget.incomes.ordered_by_date.each do |income|
         data << [
@@ -143,7 +143,7 @@ class MonthlyBudgetPdf
         ]
       end
 
-      data << [ "", "TOTAL", format_currency(@monthly_budget.total_incomes) ]
+      data << [ "", I18n.t('budget_show.total').upcase, format_currency(@monthly_budget.total_incomes) ]
 
       table(data, width: bounds.width, header: true) do
         row(0).font_style = :bold
@@ -153,7 +153,7 @@ class MonthlyBudgetPdf
         columns(2).align = :right
       end
     else
-      text "Aucun revenu", color: "5f6368", style: :italic
+      text I18n.t('exports.no_incomes'), color: "5f6368", style: :italic
     end
   end
 
@@ -164,7 +164,7 @@ class MonthlyBudgetPdf
     balance_value = @monthly_budget.balance
     balance_color = balance_value >= 0 ? "34a853" : "ea4335"
 
-    text "SOLDE FINAL : #{format_currency(balance_value)}",
+    text "#{I18n.t('exports.final_balance')} : #{format_currency(balance_value)}",
       size: 18,
       style: :bold,
       align: :right,

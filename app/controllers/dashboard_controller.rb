@@ -53,8 +53,8 @@ class DashboardController < ApplicationController
     all_expenses = []
 
     @yearly_budgets.each do |budget|
-      all_expenses += budget.monthly_fixed_expenses.map { |e| { category: e.category, amount: e.amount } }
-      all_expenses += budget.specific_expenses.map { |e| { category: e.category, amount: e.amount } }
+      all_expenses += budget.monthly_fixed_expenses.includes(:category).map { |e| { category: e.category.name, amount: e.amount } }
+      all_expenses += budget.specific_expenses.includes(:category).map { |e| { category: e.category.name, amount: e.amount } }
     end
 
     # Groupe par catégorie et somme

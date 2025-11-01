@@ -10,6 +10,7 @@ Rails.application.routes.draw do
       member do
         get "export_pdf"
         get "export_excel"
+        post "send_email"
       end
       collection do
         get "statistics"
@@ -19,6 +20,7 @@ Rails.application.routes.draw do
     end
 
     resources :fixed_expenses
+    resources :categories, except: [ :show ]
   end
 
   # Redirect root to default locale

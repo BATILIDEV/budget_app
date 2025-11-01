@@ -32,51 +32,51 @@ wb.add_worksheet(name: @monthly_budget.formatted_month_year) do |sheet|
   )
 
   # Titre
-  sheet.add_row ["Budget Manager - #{@monthly_budget.formatted_month_year}"], style: title_style
+  sheet.add_row ["#{I18n.t('budgets.title')} - #{@monthly_budget.formatted_month_year}"], style: title_style
   sheet.merge_cells "A1:D1"
   sheet.add_row []
 
   # Résumé
-  sheet.add_row ["RÉSUMÉ"], style: header_style
-  sheet.add_row ["Revenus totaux", @monthly_budget.total_incomes]
-  sheet.add_row ["Dépenses fixes", @monthly_budget.total_fixed_expenses]
-  sheet.add_row ["Dépenses spécifiques", @monthly_budget.total_specific_expenses]
-  sheet.add_row ["Total dépenses", @monthly_budget.total_expenses]
-  sheet.add_row ["Solde", @monthly_budget.balance], 
+  sheet.add_row [I18n.t('exports.summary').upcase], style: header_style
+  sheet.add_row [I18n.t('exports.total_incomes'), @monthly_budget.total_incomes]
+  sheet.add_row [I18n.t('exports.fixed_expenses'), @monthly_budget.total_fixed_expenses]
+  sheet.add_row [I18n.t('exports.specific_expenses'), @monthly_budget.total_specific_expenses]
+  sheet.add_row [I18n.t('exports.total_expenses'), @monthly_budget.total_expenses]
+  sheet.add_row [I18n.t('exports.balance'), @monthly_budget.balance],
                 style: @monthly_budget.balance >= 0 ? positive_style : negative_style
   sheet.add_row []
 
   # Dépenses fixes
-  sheet.add_row ["DÉPENSES FIXES"], style: header_style
-  sheet.add_row ["Nom", "Catégorie", "Montant"], style: header_style
-  
+  sheet.add_row [I18n.t('exports.fixed_expenses').upcase], style: header_style
+  sheet.add_row [I18n.t('budget_show.name'), I18n.t('budget_show.category'), I18n.t('budget_show.amount')], style: header_style
+
   @monthly_budget.monthly_fixed_expenses.each do |expense|
-    sheet.add_row [expense.name, expense.category, expense.amount]
+    sheet.add_row [expense.name, expense.category.translated_name, expense.amount]
   end
-  
-  sheet.add_row ["", "TOTAL", @monthly_budget.total_fixed_expenses], style: total_style
+
+  sheet.add_row ["", I18n.t('budget_show.total').upcase, @monthly_budget.total_fixed_expenses], style: total_style
   sheet.add_row []
 
   # Dépenses spécifiques
-  sheet.add_row ["DÉPENSES SPÉCIFIQUES"], style: header_style
-  sheet.add_row ["Nom", "Catégorie", "Date", "Montant"], style: header_style
-  
+  sheet.add_row [I18n.t('exports.specific_expenses').upcase], style: header_style
+  sheet.add_row [I18n.t('budget_show.name'), I18n.t('budget_show.category'), I18n.t('budget_show.date'), I18n.t('budget_show.amount')], style: header_style
+
   @monthly_budget.specific_expenses.ordered_by_date.each do |expense|
-    sheet.add_row [expense.name, expense.category, expense.date, expense.amount]
+    sheet.add_row [expense.name, expense.category.translated_name, expense.date, expense.amount]
   end
-  
-  sheet.add_row ["", "", "TOTAL", @monthly_budget.total_specific_expenses], style: total_style
+
+  sheet.add_row ["", "", I18n.t('budget_show.total').upcase, @monthly_budget.total_specific_expenses], style: total_style
   sheet.add_row []
 
   # Revenus
-  sheet.add_row ["REVENUS"], style: header_style
-  sheet.add_row ["Nom", "Date", "Montant"], style: header_style
-  
+  sheet.add_row [I18n.t('budget_show.incomes_title').upcase], style: header_style
+  sheet.add_row [I18n.t('budget_show.name'), I18n.t('budget_show.date'), I18n.t('budget_show.amount')], style: header_style
+
   @monthly_budget.incomes.ordered_by_date.each do |income|
     sheet.add_row [income.name, income.date, income.amount]
   end
-  
-  sheet.add_row ["", "TOTAL", @monthly_budget.total_incomes], style: total_style
+
+  sheet.add_row ["", I18n.t('budget_show.total').upcase, @monthly_budget.total_incomes], style: total_style
 
   # Largeurs de colonnes
   sheet.column_widths 30, 20, 15, 15

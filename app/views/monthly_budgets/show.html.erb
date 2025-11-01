@@ -1,7 +1,13 @@
 <div class="w-full">
   <% if notice.present? %>
-    <div style="padding: 12px 16px; background: #f8f9fa; border-left: 3px solid #202124; margin-bottom: 24px; border-radius: 4px;">
+    <div style="padding: 12px 16px; background: #e8f5e9; border-left: 3px solid #34a853; margin-bottom: 24px; border-radius: 4px;">
       <p style="color: #202124; font-weight: 500;"><%= notice %></p>
+    </div>
+  <% end %>
+
+  <% if alert.present? %>
+    <div style="padding: 12px 16px; background: #fce4ec; border-left: 3px solid #ea4335; margin-bottom: 24px; border-radius: 4px;">
+      <p style="color: #202124; font-weight: 500;"><%= alert %></p>
     </div>
   <% end %>
 
@@ -18,18 +24,65 @@
     </div>
     
     <div style="display: flex; gap: 12px;">
-      <%= link_to "📄 PDF", monthly_budget_path(@monthly_budget, format: :pdf), 
-          class: "btn", 
+      <%= link_to "📄 PDF", monthly_budget_path(@monthly_budget, format: :pdf),
+          class: "btn",
           style: "display: inline-flex; align-items: center; gap: 8px;" %>
-      <%= link_to "📊 Excel", monthly_budget_path(@monthly_budget, format: :xlsx), 
-          class: "btn", 
+      <%= link_to "📊 Excel", monthly_budget_path(@monthly_budget, format: :xlsx),
+          class: "btn",
           style: "display: inline-flex; align-items: center; gap: 8px;" %>
+      <button onclick="openEmailModal('pdf')" class="btn" style="display: inline-flex; align-items: center; gap: 8px;">
+        <%= t('mailer.budget.send_pdf') %>
+      </button>
+      <button onclick="openEmailModal('excel')" class="btn" style="display: inline-flex; align-items: center; gap: 8px;">
+        <%= t('mailer.budget.send_excel') %>
+      </button>
       <%= link_to t('budget_show.edit'), edit_monthly_budget_path(@monthly_budget), class: "btn" %>
       <%= button_to t('budget_show.delete'), @monthly_budget, method: :delete, class: "btn",
           style: "color: #ea4335;",
           form: { data: { turbo_confirm: t('budget_show.confirm_delete') } } %>
     </div>
   </div>
+
+  <%# Modal pour l'envoi par email %>
+  <div id="emailModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 30px; border-radius: 8px; max-width: 500px; width: 90%;">
+      <h2 style="margin-top: 0;"><%= t('exports.send_by_email') %></h2>
+      <%= form_with url: send_email_monthly_budget_path(@monthly_budget), method: :post, style: "margin-top: 20px;" do |form| %>
+        <div style="margin-bottom: 20px;">
+          <%= label_tag :email, t('mailer.budget.email_label'), style: "display: block; font-weight: 500; margin-bottom: 8px;" %>
+          <%= text_field_tag :email, current_user.email,
+              placeholder: t('mailer.budget.email_placeholder'),
+              required: true,
+              style: "width: 100%; padding: 10px; border: 1px solid #dadce0; border-radius: 4px; font-size: 14px;" %>
+        </div>
+        <%= hidden_field_tag :format_type, '', id: 'format_type_field' %>
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" onclick="closeEmailModal()" class="btn">
+            <%= t('mailer.budget.cancel') %>
+          </button>
+          <%= submit_tag t('mailer.budget.send_button'), class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <script>
+    function openEmailModal(format) {
+      document.getElementById('emailModal').style.display = 'flex';
+      document.getElementById('format_type_field').value = format;
+    }
+
+    function closeEmailModal() {
+      document.getElementById('emailModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('emailModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeEmailModal();
+      }
+    });
+  </script>
 
   <%# Layout principal %>
   <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
@@ -58,7 +111,14 @@
             <% @monthly_budget.monthly_fixed_expenses.each do |expense| %>
               <tr>
                 <td><%= expense.name %></td>
-                <td><span class="badge"><%= expense.category %></span></td>
+                <td>
+                  <span class="badge">
+                    <% if expense.category.icon.present? %>
+                      <%= expense.category.icon %>
+                    <% end %>
+                    <%= expense.category.translated_name %>
+                  </span>
+                </td>
                 <td style="text-align: right;" class="number">
                   <%= number_to_currency(expense.amount, unit: "", precision: 2, separator: ",", delimiter: " ") %>
                 </td>
@@ -96,15 +156,22 @@
               <% @monthly_budget.specific_expenses.ordered_by_date.each do |expense| %>
                 <tr>
                   <td><%= expense.name %></td>
-                  <td><span class="badge"><%= expense.category %></span></td>
+                  <td>
+                    <span class="badge">
+                      <% if expense.category.icon.present? %>
+                        <%= expense.category.icon %>
+                      <% end %>
+                      <%= expense.category.translated_name %>
+                    </span>
+                  </td>
                   <td style="text-align: right;" class="number">
                     <%= number_to_currency(expense.amount, unit: "", precision: 2, separator: ",", delimiter: " ") %>
                   </td>
                   <td style="text-align: center;">
-                    <%= link_to "✏️", edit_monthly_budget_specific_expense_path(@monthly_budget, expense), 
+                    <%= link_to "✏️", edit_monthly_budget_specific_expense_path(@monthly_budget, expense),
                         style: "text-decoration: none; margin-right: 8px;" %>
-                    <%= button_to "🗑️", monthly_budget_specific_expense_path(@monthly_budget, expense), 
-                        method: :delete, 
+                    <%= button_to "🗑️", monthly_budget_specific_expense_path(@monthly_budget, expense),
+                        method: :delete,
                         style: "background: none; border: none; cursor: pointer; padding: 0;",
                         form: { data: { turbo_confirm: t('common.confirm') } } %>
                   </td>

@@ -50,10 +50,10 @@ class MonthlyBudget < ApplicationRecord
 
   def expenses_by_category
     # Combine les dépenses fixes et spécifiques
-    all_expenses = monthly_fixed_expenses.to_a + specific_expenses.to_a
+    all_expenses = monthly_fixed_expenses.includes(:category).to_a + specific_expenses.includes(:category).to_a
 
-    # Groupe par catégorie et somme les montants
-    all_expenses.group_by(&:category).transform_values do |expenses|
+    # Groupe par nom de catégorie et somme les montants
+    all_expenses.group_by { |e| e.category.name }.transform_values do |expenses|
       expenses.sum(&:amount)
     end
   end
@@ -65,14 +65,14 @@ class MonthlyBudget < ApplicationRecord
   end
 
   def copy_fixed_expenses
-  # Copie uniquement les dépenses fixes de l'utilisateur
-  user.fixed_expenses.find_each do |fixed_expense|
-    monthly_fixed_expenses.create!(
-      name: fixed_expense.name,
-      amount: fixed_expense.amount,
-      category: fixed_expense.category,
-      description: fixed_expense.description
-    )
+    # Copie uniquement les dépenses fixes de l'utilisateur
+    user.fixed_expenses.find_each do |fixed_expense|
+      monthly_fixed_expenses.create!(
+        name: fixed_expense.name,
+        amount: fixed_expense.amount,
+        category_id: fixed_expense.category_id,
+        description: fixed_expense.description
+      )
     end
   end
 end

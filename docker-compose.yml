@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  web:
+    build: 
+      context: .
+      secrets: 
+        - source: rails_master_key
+          id: rails_master_key
+    # 1) Normalise les binstubs (CRLF) + chmod
+    # 2) Installe les gems manquantes en dev
+    # 3) Prépare la DB et lance le serveur sur 0.0.0.0:3000
+    command: >
+      bash -lc "
+        chmod +x bin/* 2>/dev/null || true &&
+        sed -i 's/\r$//' bin/* 2>/dev/null || true &&
+        bundle config set without '' &&
+        bundle install --jobs 4 --retry 3 &&
+        bin/rails db:prepare &&
+        bin/rails s -b 0.0.0.0 -p 3000
+    secrets:
+      rails_master_key:
+        file: ./config/master.key
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://postgres:postgres@db:5432/app_development
+      # Assure que Rails logge sur la sortie std en dev aussi (pratique dans Docker)
+      RAILS_LOG_TO_STDOUT: "1"
+    volumes:
+      - .:/rails
+      # cache gems pour accélérer les prochains `bundle install`
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app_development"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  bundle_cache:

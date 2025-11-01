@@ -1,0 +1,13 @@
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="font-bold text-4xl"><%= t('categories.edit_category') %></h1>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-6">
+    <%= render "form", category: @category %>
+
+    <div class="mt-6">
+      <%= link_to t('common.back'), categories_path, class: "text-blue-600 hover:text-blue-800" %>
+    </div>
+  </div>
+</div>

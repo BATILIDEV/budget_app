@@ -11,7 +11,10 @@
 
   <p>
     <strong>Category:</strong>
-    <%= fixed_expense.category %>
+    <% if fixed_expense.category.icon.present? %>
+      <%= fixed_expense.category.icon %>
+    <% end %>
+    <%= fixed_expense.category.translated_name %>
   </p>
 
   <p>

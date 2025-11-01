@@ -5,4 +5,5 @@ class User < ApplicationRecord
   # Relations
   has_many :monthly_budgets, dependent: :destroy
   has_many :fixed_expenses, dependent: :destroy
+  has_many :categories, dependent: :destroy
 end

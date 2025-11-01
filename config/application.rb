@@ -9,7 +9,7 @@ module BudgetApp
     config.load_defaults 7.1
     config.autoload_lib(ignore: %w[assets tasks])
 
-    config.i18n.available_locales = [ :fr, :en, :ar, :id ]
+    config.i18n.available_locales = [ :fr, :en ]
     config.i18n.default_locale = :fr
     config.i18n.fallbacks = true
   end

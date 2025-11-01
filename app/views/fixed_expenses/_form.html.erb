@@ -39,10 +39,12 @@
   </div>
 
   <div class="my-5">
-    <%= form.label :category, class: "block font-medium mb-2" %>
-    <%= form.select :category, 
-        ['Logement', 'Factures', 'Assurance', 'Transport', 'Abonnements', 'Alimentation', 'Autre'],
-        { prompt: 'Sélectionnez une catégorie' },
+    <%= form.label :category_id, t('budget_show.category'), class: "block font-medium mb-2" %>
+    <%= form.collection_select :category_id,
+        current_user.categories.ordered,
+        :id,
+        :name,
+        { prompt: t('budget_form.select_category') },
         class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
